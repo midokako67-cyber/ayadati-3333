@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عيادتي - ورقلة | حجز الأطباء</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966488.png">
-<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2966/2966488.png">
+<link rel="apple-touch-icon" href="IMG-20261128-WA1598.jpg">
+<link rel="icon" type="image/jpeg" href="IMG-20261128-WA1598.jpg">
 <meta name="theme-color" content="#0a6c7a">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f0f7f7;padding-bottom:80px}
@@ -23,7 +24,7 @@ header{background:#0a6c7a;color:#fff;padding:14px;display:flex;justify-content:s
 .big-cta{background:#111;color:#fff;margin:10px;padding:16px;border-radius:16px;text-align:center}
 .big-cta button{background:#25D366;color:#fff;border:none;padding:15px 25px;border-radius:12px;font-weight:bold;font-size:18px;width:100%;margin-top:10px}
 .map-box{background:#fff;margin:10px;padding:10px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.map-box iframe{width:100%;height:280px;border:0;border-radius:12px}
+.map-box #mainMap{width:100%;height:320px;border-radius:12px;z-index:1}
 .container{max-width:1100px;margin:auto;padding:10px}
 .filters{text-align:center}
 .filters button{padding:8px 13px;margin:4px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}
@@ -58,6 +59,8 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 .admin-card{background:#fff;border:1px solid #ddd;padding:12px;border-radius:12px;margin-bottom:10px;text-align:right}
 .install-banner{background:#fff;margin:10px;padding:12px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .install-banner button{background:#0a6c7a;color:#fff;border:none;padding:11px 22px;border-radius:20px;font-weight:bold;font-size:15px}
+.loc-btn{flex:1;padding:12px;border-radius:9px;border:none;font-weight:bold;cursor:pointer;font-size:14px}
+#pickerMap{width:100%;height:280px;border-radius:12px;z-index:1}
 </style>
 </head>
 <body>
@@ -77,12 +80,13 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <div class="banner"><h2>أطباء ورقلة وسط في تطبيق واحد 🌴</h2><p>المريض يحجز مجاناً</p><p style="font-size:13px;margin-top:8px">⭐ أول 7 أيام مجاناً للأطباء الجدد في ورقلة</p></div>
 <div class="big-cta"><div style="font-size:18px;font-weight:bold">🚨 راك مريض في ورقلة؟</div><div style="font-size:13px;opacity:.8;margin-top:4px">احجز موعدك وروح للعيادة بالـ GPS كيما Yassir</div><button onclick="document.getElementById('doctorsSec').scrollIntoView({behavior:'smooth'})">📍 احجز طبيبك الآن - مجاني</button></div>
 <div class="map-box">
-<h3 style="margin:5px">📍 خريطة العيادات - ورقلة وسط</h3>
-<iframe id="mainMap" src="https://www.google.com/maps?q=Ouargla+Centre+Algerie&output=embed"></iframe>
+<h3 style="margin:5px">📍 خريطة العيادات - ورقلة وسط <span id="mapCount" style="font-size:13px;color:#0a6c7a"></span></h3>
+<div id="mainMap"></div>
 <div style="display:flex;gap:8px;margin-top:8px">
 <button onclick="findMe()" style="flex:1;padding:11px;background:#0a6c7a;color:#fff;border:none;border-radius:9px;font-weight:bold">📍 وين راني؟</button>
 <button onclick="goOuargla()" style="flex:1;padding:11px;background:#25D366;color:#fff;border:none;border-radius:9px;font-weight:bold">🧭 ورقلة وسط</button>
 </div>
+<p style="font-size:12px;color:#666;text-align:center;margin:6px 0 0">اضغط على أي نقطة حمراء 📍 باش تشوف الطبيب وتحجز</p>
 </div>
 <div class="dash" id="doctorDash">
 <h3>👨‍⚕️ لوحة الطبيب - تم إرسال طلبك ⏳</h3>
@@ -143,8 +147,27 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <select id="dHours"><option>السبت - الخميس: 08:00 - 17:00</option><option>كل يوم: 09:00 - 20:00</option><option>السبت - الأربعاء: 08:00 - 14:00</option><option>مساء فقط: 14:00 - 21:00</option></select>
 <input id="dDesc" placeholder="واش تعالج؟ مثال: ضغط، سكري، فحص عام">
 <input id="dImg" placeholder="رابط صورتك (اختياري)">
+<div style="background:#e8f8f5;padding:12px;border-radius:10px;margin-top:10px;border:2px dashed #0a6c7a">
+<b>📍 موقع العيادة - مهم باش تخرج في الخريطة</b>
+<p id="locStatus" style="font-size:13px;color:#666;margin:6px 0">مازال ما حددتش موقعك</p>
+<div style="display:flex;gap:8px">
+<button type="button" class="loc-btn" style="background:#0a6c7a;color:#fff" onclick="useMyLocation()">📍 حدد موقعي بالـ GPS</button>
+<button type="button" class="loc-btn" style="background:#ffb703;color:#111" onclick="openPicker()">🗺️ اختر من الخريطة</button>
+</div>
+<input id="dMapLink" placeholder="ولا لصق رابط Google Maps تاع عيادتك هنا (اختياري)">
+</div>
 <button class="confirm" onclick="registerDoctor()">ابعت طلب التسجيل ✅</button>
 <button onclick="closeModal('doctorModal')" style="width:100%;padding:10px;margin-top:8px;background:#eee;border:none;border-radius:10px">إلغاء</button>
+</div>
+</div>
+<div class="modal" id="pickerModal">
+<div class="modal-box">
+<h3>🗺️ حدد موقع عيادتك</h3>
+<p style="font-size:13px;color:#666">اضغط على الخريطة وين عيادتك في ورقلة، بعدها اضغط تأكيد</p>
+<div id="pickerMap"></div>
+<p id="pickerStatus" style="font-size:13px;text-align:center;color:#0a6c7a;font-weight:bold">اضغط على الخريطة لتحديد الموقع</p>
+<button class="confirm" onclick="confirmPicker()">✅ تأكيد الموقع</button>
+<button onclick="closeModal('pickerModal')" style="width:100%;padding:10px;margin-top:8px;background:#eee;border:none;border-radius:10px">إلغاء</button>
 </div>
 </div>
 <div class="modal" id="bookingModal">
@@ -186,12 +209,82 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <button onclick="document.getElementById('mainMap').scrollIntoView({behavior:'smooth'})">🗺️ الخريطة</button>
 <button onclick="openAdmin()">🔐 أدمن</button>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://hspjafubfjwflajvzvzg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_2W7A1gxSy-WrUD3cziEBvg_HjsLub4C";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let doctors=[], pending=[], currentFilter='all', selectedPlan='month', selectedPrice=1000, selectedTime='', currentDoctor=null;
+let doctorLat=null, doctorLng=null, mainMap=null, pickerMap=null, pickerMarker=null, mainMarkers=[];
+const OUARGLA = [31.949, 5.325];
+function getDoctorCoords(d, idx){
+  if(d.lat && d.lng) return [parseFloat(d.lat), parseFloat(d.lng)];
+  if(d.map_link && d.map_link.includes('@')){
+    try{ const part=d.map_link.split('@')[1].split(','); return [parseFloat(part[0]), parseFloat(part[1])]; }catch(e){}
+  }
+  const loc=(d.loc||'').toLowerCase();
+  if(loc.includes('رويسات')) return [31.918, 5.360];
+  if(loc.includes('نصر')) return [31.956, 5.315];
+  if(loc.includes('بوعامر')) return [31.935, 5.300];
+  if(loc.includes('خميستي')) return [31.950, 5.330];
+  if(loc.includes('نقوسة')) return [31.965, 5.290];
+  if(loc.includes('خويلد')) return [31.985, 5.310];
+  if(loc.includes('حاسي')) return [31.680, 5.400];
+  const off=(idx%7)*0.004;
+  return [31.949+off, 5.325+((idx%5)-2)*0.005];
+}
+function initMainMap(){
+  if(mainMap) return;
+  mainMap = L.map('mainMap').setView(OUARGLA, 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mainMap);
+  updateMapMarkers();
+}
+function updateMapMarkers(){
+  if(!mainMap) return;
+  mainMarkers.forEach(m=>mainMap.removeLayer(m)); mainMarkers=[];
+  doctors.forEach((d,idx)=>{
+    const c=getDoctorCoords(d,idx);
+    const marker=L.marker(c).addTo(mainMap);
+    marker.bindPopup(`<b>${d.name}</b><br>${d.spec}<br>📍 ${d.loc}<br>💰 ${d.price} دج<br><button onclick="openBooking(${d.id})" style="background:#0a6c7a;color:#fff;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;font-weight:bold">📅 احجز</button> <a href="https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}" target="_blank" style="background:#25D366;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:bold">🧭 روح ليه</a>`);
+    mainMarkers.push(marker);
+  });
+  const el=document.getElementById('mapCount');
+  if(el) el.innerText = doctors.length ? `(${doctors.length} طبيب على الخريطة)` : '';
+}
+function useMyLocation(){
+  if(!navigator.geolocation){alert('GPS ماهوش خدام في هاتفك');return;}
+  document.getElementById('locStatus').innerText='⏳ راهو يجيب موقعك...';
+  navigator.geolocation.getCurrentPosition(p=>{
+    doctorLat=p.coords.latitude; doctorLng=p.coords.longitude;
+    document.getElementById('locStatus').innerHTML='✅ تم تحديد موقعك: '+doctorLat.toFixed(5)+', '+doctorLng.toFixed(5);
+    document.getElementById('dMapLink').value=`https://www.google.com/maps?q=${doctorLat},${doctorLng}`;
+  },()=>{alert('فعل GPS وعاود'); document.getElementById('locStatus').innerText='ما قدرناش نجيبو موقعك، اختر من الخريطة';});
+}
+function openPicker(){
+  closeModal('doctorModal');
+  openModal('pickerModal');
+  setTimeout(()=>{
+    if(!pickerMap){
+      pickerMap=L.map('pickerMap').setView(OUARGLA,13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(pickerMap);
+      pickerMap.on('click',e=>{
+        doctorLat=e.latlng.lat; doctorLng=e.latlng.lng;
+        if(pickerMarker) pickerMap.removeLayer(pickerMarker);
+        pickerMarker=L.marker([doctorLat,doctorLng]).addTo(pickerMap);
+        document.getElementById('pickerStatus').innerText='✅ حددت: '+doctorLat.toFixed(5)+', '+doctorLng.toFixed(5)+' - اضغط تأكيد';
+      });
+    }
+    setTimeout(()=>pickerMap.invalidateSize(),200);
+  },100);
+}
+function confirmPicker(){
+  if(!doctorLat){alert('اضغط على الخريطة أولا وين عيادتك');return;}
+  document.getElementById('dMapLink').value=`https://www.google.com/maps?q=${doctorLat},${doctorLng}`;
+  closeModal('pickerModal');
+  openModal('doctorModal');
+  document.getElementById('locStatus').innerHTML='✅ تم تحديد موقعك من الخريطة: '+doctorLat.toFixed(5)+', '+doctorLng.toFixed(5);
+}
 const SEED_DOCTORS=[
 {name:"د. عباس محمد جمال",cat:"general",spec:"طب عام",price:"3000",phone:"",loc:"ورقلة وسط - عيادة العافية",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - فحص طبي و علاج",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. قدري عبد السلام",cat:"general",spec:"طب عام",price:"3000",phone:"0669106933",loc:"ورقلة - الرويسات",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - ECG - إيكو - عيادة الترياق",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
@@ -220,7 +313,7 @@ async function loadDoctors(){
     doctors=data.filter(d=>d.status==='approved');
     pending=data.filter(d=>d.status==='pending');
   }
-  renderDoctors(); renderAdmin();
+  renderDoctors(); renderAdmin(); initMainMap(); updateMapMarkers();
 }
 loadDoctors();
 function openModal(id){document.getElementById(id).classList.add('open');}
@@ -247,15 +340,24 @@ async function registerDoctor(){
   const hours=document.getElementById('dHours').value;
   const desc=document.getElementById('dDesc').value.trim();
   const img=document.getElementById('dImg').value.trim()||'https://cdn-icons-png.flaticon.com/512/3774/3774299.png';
+  const map_link=document.getElementById('dMapLink').value.trim()|| (doctorLat?`https://www.google.com/maps?q=${doctorLat},${doctorLng}`:'');
   if(!name||!phone){alert('عمر اسمك و رقم واتساب');return;}
-  const {error}=await supabaseClient.from('doctors').insert([{name,cat,spec,price,phone,loc,hours,desc,img,status:'pending'}]);
+  if(!doctorLat && !map_link){ if(!confirm('ما حددتش موقعك! المريض ما راح يلقاك في الخريطة. تكمل بلا موقع؟')) return; }
+  let payload={name,cat,spec,price,phone,loc,hours,desc,img,status:'pending',map_link};
+  if(doctorLat) {payload.lat=doctorLat; payload.lng=doctorLng;}
+  let {error}=await supabaseClient.from('doctors').insert([payload]);
+  if(error && (error.message.includes('lat')||error.message.includes('column'))){
+    delete payload.lat; delete payload.lng; delete payload.map_link;
+    const r2=await supabaseClient.from('doctors').insert([payload]); error=r2.error;
+  }
   if(error){alert('كاين مشكل: '+error.message);return;}
   closeModal('doctorModal');
   document.getElementById('doctorDash').style.display='block';
-  document.getElementById('dashInfo').innerHTML='👨‍⚕️ <b>'+name+'</b><br>📞 '+phone+'<br>📍 '+loc;
+  document.getElementById('dashInfo').innerHTML='👨‍⚕️ <b>'+name+'</b><br>📞 '+phone+'<br>📍 '+loc+(doctorLat?'<br>📍 موقعك تحدد ✅':'');
   document.getElementById('subSec').style.display='block';
   document.getElementById('paySection').style.display='block';
   document.getElementById('subSec').scrollIntoView({behavior:'smooth'});
+  doctorLat=null; doctorLng=null; document.getElementById('locStatus').innerText='مازال ما حددتش موقعك';
   await loadDoctors();
   alert('✅ طلبك تبعث! دوك شوف مبلغ الاشتراك لتحت و خلص باش نفعّلوك');
 }
@@ -264,7 +366,7 @@ function renderDoctors(){
   const list=document.getElementById('doctorList');
   const filtered=doctors.filter(d=>{const mf=currentFilter==='all'||d.cat===currentFilter; const ms=(d.name+' '+d.spec+' '+d.loc).toLowerCase().includes(q); return mf&&ms;});
   if(filtered.length===0){list.innerHTML='<p style="text-align:center;color:#666;grid-column:1/-1">مازال ماكاش طبيب مقبول في هاد التخصص. سجل انت الأول 🔥</p>';return;}
-  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><p>${d.desc||''}</p><div class="loc">📍 ${d.loc}<br>🕐 ${d.hours}<br>💰 سعر الفحص: ${d.price} دج</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap('${d.loc}')">🗺️ شوف في الخريطة</button></div>`).join('');
+  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><p>${d.desc||''}</p><div class="loc">📍 ${d.loc}<br>🕐 ${d.hours}<br>💰 سعر الفحص: ${d.price} دج${d.lat?'<br>✅ موقعو في الخريطة':''}</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
 }
 function filterDoctors(cat,btn){currentFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDoctors();}
 function openBooking(id){currentDoctor=doctors.find(d=>d.id===id);if(!currentDoctor)return;document.getElementById('modalDoctor').innerText='احجز عند '+currentDoctor.name;document.getElementById('modalSpec').innerText=currentDoctor.spec+' - '+currentDoctor.price+' دج';selectedTime='';const slots=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];document.getElementById('timeSlots').innerHTML=slots.map(t=>`<button onclick="selectTime('${t}',this)">${t}</button>`).join('');openModal('bookingModal');}
@@ -284,10 +386,29 @@ function confirmBooking(){
   document.getElementById('navAddress').innerText='📍 '+currentDoctor.loc;
   alert('✅ تم الحجز! راح يوصلو واتساب للطبيب');
 }
-function openMap(loc){document.getElementById('mainMap').src=`https://www.google.com/maps?q=${encodeURIComponent(loc+' Ouargla Algerie')}&output=embed`;document.getElementById('mainMap').scrollIntoView({behavior:'smooth'});}
-function findMe(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('mainMap').src=`https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}&output=embed`;});}else{alert('GPS ماهوش خدام');}}
-function goOuargla(){document.getElementById('mainMap').src='https://www.google.com/maps?q=Ouargla+Centre+Algerie&output=embed';}
-function startNavigation(){if(currentDoctor)window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(currentDoctor.loc+' Ouargla')}`,'_blank');else window.open('https://www.google.com/maps/dir/?api=1&destination=Ouargla','_blank');}
+function openMap(id){
+  const d=doctors.find(x=>x.id===id);
+  document.getElementById('mainMap').scrollIntoView({behavior:'smooth'});
+  if(d && mainMap){
+    const c=getDoctorCoords(d, doctors.indexOf(d));
+    mainMap.setView(c,16);
+    const m=mainMarkers[doctors.indexOf(d)]; if(m) m.openPopup();
+  }
+}
+function findMe(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(p=>{
+      if(mainMap){ mainMap.setView([p.coords.latitude,p.coords.longitude],15); L.marker([p.coords.latitude,p.coords.longitude]).addTo(mainMap).bindPopup('📍 راك هنا').openPopup(); }
+    });
+  }else{alert('GPS ماهوش خدام');}
+}
+function goOuargla(){ if(mainMap) mainMap.setView(OUARGLA,13); }
+function startNavigation(){
+  if(currentDoctor){
+    const c=getDoctorCoords(currentDoctor, doctors.indexOf(currentDoctor));
+    window.open(`https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}`,'_blank');
+  } else window.open('https://www.google.com/maps/dir/?api=1&destination=Ouargla','_blank');
+}
 function payNow(pack){document.getElementById('payPack').innerText=pack;openModal('payModal');}
 function selectPlan(plan,price,el){selectedPlan=plan;selectedPrice=price;document.querySelectorAll('.plan-card').forEach(c=>{c.style.border='1px solid #ddd';c.style.background='#fff';});el.style.border='2px solid #25D366';el.style.background='#f0fff4';}
 function payMethod(m){document.getElementById('payDetails').style.display='block';let txt='';if(m==='EDAHAB')txt='💛 EDAHAB / ذهبية: ابعث '+selectedPrice+' دج - تواصل معنا في واتساب للتأكيد';if(m==='BARIDIMOB')txt='💙 BaridiMob: 0668067974 - ابعث '+selectedPrice+' دج';if(m==='CCP')txt='🏦 CCP: 12312474 Clé 73 - ابعث '+selectedPrice+' دج';if(m==='CASH')txt='💵 كاش: نجي ليك في ورقلة وسط - '+selectedPrice+' دج';document.getElementById('payInfo').innerHTML='<b>'+txt+'</b>';document.getElementById('payDetails').scrollIntoView({behavior:'smooth'});}
@@ -297,12 +418,12 @@ function renderAdmin(){
   document.getElementById('adminCount').innerText=pending.length;
   const list=document.getElementById('adminList');
   if(pending.length===0)list.innerHTML='<p style="text-align:center;color:#666">ماكاش طلبات جديدة ✅</p>';
-  else list.innerHTML=pending.map(d=>`<div class="admin-card"><b>${d.name}</b> - ${d.spec}<br>📞 ${d.phone}<br>📍 ${d.loc} | 💰 ${d.price} دج<br><div style="display:flex;gap:8px;margin-top:8px"><button onclick="approveDoctor(${d.id})" style="flex:1;background:#25D366;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">✅ قبول</button><button onclick="rejectDoctor(${d.id})" style="flex:1;background:#e74c3c;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">❌ رفض</button></div></div>`).join('');
+  else list.innerHTML=pending.map(d=>`<div class="admin-card"><b>${d.name}</b> - ${d.spec}<br>📞 ${d.phone}<br>📍 ${d.loc} | 💰 ${d.price} دج<br>${d.lat?`📍 موقعو تحدد: ${parseFloat(d.lat).toFixed(4)}, ${parseFloat(d.lng).toFixed(4)} <a href="https://www.google.com/maps?q=${d.lat},${d.lng}" target="_blank">شوفو</a>`:'⚠️ ما حددش موقعو'}<br><div style="display:flex;gap:8px;margin-top:8px"><button onclick="approveDoctor(${d.id})" style="flex:1;background:#25D366;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">✅ قبول</button><button onclick="rejectDoctor(${d.id})" style="flex:1;background:#e74c3c;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">❌ رفض</button></div></div>`).join('');
   const appr=document.getElementById('adminApprovedList');
   if(doctors.length===0)appr.innerHTML='<p style="text-align:center;color:#666">مازال ماكاش طبيب مقبول</p>';
-  else appr.innerHTML=doctors.map(d=>`<div class="admin-card">✅ <b>${d.name}</b> - ${d.spec} - ${d.phone} <button onclick="rejectDoctor(${d.id})" style="background:#e74c3c;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:8px">حذف</button></div>`).join('');
+  else appr.innerHTML=doctors.map(d=>`<div class="admin-card">✅ <b>${d.name}</b> - ${d.spec} - ${d.phone} ${d.lat?'📍':''} <button onclick="rejectDoctor(${d.id})" style="background:#e74c3c;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:8px">حذف</button></div>`).join('');
 }
-async function approveDoctor(id){await supabaseClient.from('doctors').update({status:'approved'}).eq('id',id);await loadDoctors();alert('✅ تم قبول الطبيب');}
+async function approveDoctor(id){await supabaseClient.from('doctors').update({status:'approved'}).eq('id',id);await loadDoctors();alert('✅ تم قبول الطبيب - دوك يخرج في الخريطة عند المرضى');}
 async function rejectDoctor(id){if(!confirm('متأكد تحذفو؟'))return;await supabaseClient.from('doctors').delete().eq('id',id);await loadDoctors();alert('❌ تم الحذف');}
 </script>
 </body>
