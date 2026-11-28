@@ -1,23 +1,26 @@
 {
-  "name": "عيادتي - ورقلة",
+  "name": "عيادتي - ورقلة | حجز الأطباء",
   "short_name": "عيادتي",
-  "description": "احجز طبيبك في ورقلة مجانا",
-  "start_url": "./index.html",
+  "description": "أطباء ورقلة وسط في تطبيق واحد - المريض يحجز مجاناً",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#0a6c7a",
   "theme_color": "#0a6c7a",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2966/2966488.png",
-      "sizes": "512x512",
-      "type": "image/png",
+      "src": "IMG_20261128_221120.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2966/2966488.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "IMG_20261128_221120.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
