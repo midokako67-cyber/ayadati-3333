@@ -1,0 +1,15 @@
+{
+  "name": "عيادتي - ورقلة",
+  "short_name": "عيادتي",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "IMG-20261128-WA1598.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
