@@ -217,6 +217,9 @@ function getDoctorCoords(d, idx){
   if(loc.includes('نقوسة')) return [31.965, 5.290];
   if(loc.includes('خويلد')) return [31.985, 5.310];
   if(loc.includes('حاسي')) return [31.680, 5.400];
+  if(loc.includes('جزيرة')) return [31.945, 5.335];
+  if(loc.includes('حواس')) return [31.952, 5.328];
+  if(loc.includes('خفجي')) return [31.958, 5.312];
   const off=(idx%7)*0.004;
   return [31.949+off, 5.325+((idx%5)-2)*0.005];
 }
@@ -286,6 +289,14 @@ const SEED_DOCTORS=[
 {name:"د. بن ساسي بن منصور",cat:"pedia",spec:"طب أطفال",price:"0",phone:"029701780",loc:"ورقلة وسط - CITE BAHMID N°12",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب أطفال و جراحة أطفال",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. بن تواتي مروان",cat:"general",spec:"طب عام",price:"0",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - عيادة الشفاء",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. مساعدية",cat:"ortho",spec:"عظام و مفاصل",price:"0",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عظام و مفاصل - روماتيزم",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+// ===== أطباء جدد - 01 ديسمبر 2026 =====
+{name:"د. جاب الله .A",cat:"dentist",spec:"جراحة وتجميل الأسنان",price:"0",phone:"0697371090",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"جراحة وتجميل الأسنان",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. نزار قبايلي محمد",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أنف أذن حنجرة ORL",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. العلوي أمين",cat:"ortho",spec:"طب العظام والمفاصل",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب العظام والمفاصل",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"عيادة الشفاء الجماعية",cat:"clinic",spec:"طب عام - جراحة العظام",price:"0",phone:"",loc:"ورقلة - دوار الجزيرة",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - جراحة العظام",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"عيادة الأسرة الطبية",cat:"clinic",spec:"عيادة عائلية",price:"0",phone:"",loc:"ورقلة وسط",hours:"كل يوم: 09:00 - 20:00",desc:"عيادة عائلية",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. خليف ح",cat:"pedia",spec:"طب الأطفال و حديثي الولادة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب الأطفال و حديثي الولادة - إيكوغراف",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. بشوني كبلاني",cat:"pedia",spec:"جراحة الأطفال",price:"0",phone:"0662803640",loc:"ورقلة وسط - عيادة عادة حي النصر الخفجي",hours:"السبت - الخميس: 08:00 - 17:00",desc:"جراحة الأطفال - فتق، هضم، مسالك بولية، نمو",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 ];
 async function loadDoctors(){
   const {data,error}=await supabaseClient.from('doctors').select('*').order('id',{ascending:false});
