@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عيادتي - ورقلة | حجز الأطباء</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="IMG_20261128_221120.jpg">
-<link rel="icon" type="image/jpeg" href="IMG_20261128_221120.jpg">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <meta name="theme-color" content="#0a6c7a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -14,7 +13,6 @@
 body{margin:0;background:#f0f7f7;padding-bottom:80px}
 header{background:#0a6c7a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .logo{font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px}.logo span{color:#00e5a0}
-.logo img{width:42px;height:42px;background:#fff;border-radius:10px;padding:3px;object-fit:cover}
 .top-btns{display:flex;gap:8px;padding:10px}
 .top-btns button{flex:1;padding:14px;border-radius:12px;border:none;font-weight:bold;cursor:pointer;font-size:15px}
 .btn-doc{background:#0a6c7a;color:#fff}.btn-pat{background:#ffb703;color:#111}
@@ -49,7 +47,6 @@ header{background:#0a6c7a;color:#fff;padding:14px;display:flex;justify-content:s
 .dash{background:#fff;margin:10px;padding:15px;border-radius:14px;display:none;border:2px solid #25D366}
 .sub-box{background:#fff;margin:10px;padding:18px;border-radius:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .sub-card{border:2px solid #0a6c7a;border-radius:12px;padding:14px;margin:10px 0;background:#e8f8f5}
-.sub-card.vip{border-color:#ffb703;background:#fff8e1}
 .sub-btn{border:none;padding:12px 20px;border-radius:9px;font-weight:bold;width:100%;cursor:pointer;font-size:15px}
 footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:15px}
 .whatsapp{position:fixed;bottom:75px;left:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:99}
@@ -64,12 +61,9 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 </style>
 </head>
 <body>
-<header><div class="logo"><img src="IMG_20261128_221120.jpg" alt="عيادتي">🩺 عيادتي <span>- ورقلة 🌴</span></div><button onclick="installApp()" style="background:#ffb703;border:none;padding:8px 12px;border-radius:8px;font-weight:bold">📲 ثبّت التطبيق</button></header>
+<header><div class="logo">عيادتي <span>- ورقلة 🌴</span></div><button onclick="installApp()" style="background:#ffb703;border:none;padding:8px 12px;border-radius:8px;font-weight:bold">📲 ثبّت التطبيق</button></header>
 <div class="install-banner" id="installBanner">
-<div style="display:flex;align-items:center;gap:10px">
-<img src="IMG_20261128_221120.jpg" style="width:48px;height:48px;background:#fff;border-radius:12px;border:1px solid #eee;object-fit:cover">
 <div><b>عيادتي - Ayadati</b><br><small style="color:#666">⭐ 4.9 • مجاني • أطباء ورقلة</small></div>
-</div>
 <button onclick="installApp()">تثبيت</button>
 </div>
 <div class="top-btns">
@@ -289,7 +283,6 @@ const SEED_DOCTORS=[
 {name:"د. بن ساسي بن منصور",cat:"pedia",spec:"طب أطفال",price:"0",phone:"029701780",loc:"ورقلة وسط - CITE BAHMID N°12",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب أطفال و جراحة أطفال",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. بن تواتي مروان",cat:"general",spec:"طب عام",price:"0",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - عيادة الشفاء",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. مساعدية",cat:"ortho",spec:"عظام و مفاصل",price:"0",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عظام و مفاصل - روماتيزم",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-// ===== أطباء جدد - 01 ديسمبر 2026 =====
 {name:"د. جاب الله .A",cat:"dentist",spec:"جراحة وتجميل الأسنان",price:"0",phone:"0697371090",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"جراحة وتجميل الأسنان",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. نزار قبايلي محمد",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أنف أذن حنجرة ORL",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 {name:"د. العلوي أمين",cat:"ortho",spec:"طب العظام والمفاصل",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب العظام والمفاصل",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
