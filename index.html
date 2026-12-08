@@ -6,7 +6,7 @@
 <title>عيادتي - ورقلة | حجز الأطباء</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-<meta name="theme-color" content="#0a6c7a">
+<meta name="theme-color" conten منt="#0a6c7a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
@@ -442,7 +442,7 @@ function payNow(pack){openModal('payModal');}
 function selectPlan(plan,price,el){selectedPlan=plan;selectedPrice=price;}
 function payMethod(m){}
 function sendReceipt(){const phone=document.getElementById('doctorPhonePay')?.value?.trim();if(!phone){alert('دخل رقم واتساب تاعك');return;}const msg=`سلام، انا طبيب سجلت في عيادتي - عرض مجاني لمدة شهر. رقمي: ${phone}`;window.open(`https://wa.me/213668067974?text=${encodeURIComponent(msg)}`,'_blank');}
-function openAdmin(){const pass=prompt('دخل كود الأدمن:');if(pass==='Ayadati@2026!'){document.getElementById('adminPanel').style.display='block';renderAdmin();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}else if(pass!==null){alert('الكود غالط');}}
+function openAdmin(){const pass=prompt('دخل كود الأدمن:');if(pass==='Admine@160988!'){document.getElementById('adminPanel').style.display='block';renderAdmin();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}else if(pass!==null){alert('الكود غالط');}}
 function renderAdmin(){
   document.getElementById('adminCount').innerText=pending.length;
   const list=document.getElementById('adminList');
