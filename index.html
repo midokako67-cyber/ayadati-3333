@@ -66,6 +66,28 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <div><b>عيادتي - Ayadati</b><br><small style="color:#666">⭐ 4.9 • مجاني • أطباء ورقلة</small></div>
 <button onclick="installApp()">تثبيت</button>
 </div>
+  <!-- عداد التحميلات يبان للناس -->
+<div style="text-align:center; margin:10px 0; background:#e8f5e9; padding:10px; border-radius:12px; font-weight:bold; color:#1b5e20;">
+  ✅ تم تثبيت التطبيق <span id="downloadCount">... </span> مرة
+  <br><span style="font-size:13px; font-weight:normal;">انضم للأطباء والمرضى في ورقلة</span>
+</div>
+
+<script>
+  fetch('https://api.countapi.xyz/get/ayadati-3333/installs')
+  .then(r=>r.json())
+  .then(d=>{
+    let total = d.value + 45;
+    document.getElementById('downloadCount').innerText = total;
+  });
+
+  document.addEventListener('click', function(e){
+    if(e.target.innerText && e.target.innerText.includes('ثبت')){
+      fetch('https://api.countapi.xyz/hit/ayadati-3333/installs');
+      let el = document.getElementById('downloadCount');
+      if(el) el.innerText = parseInt(el.innerText) + 1;
+    }
+  });
+</script>
 <div class="top-btns">
 <button class="btn-doc" onclick="openModal('doctorModal')">👨‍⚕️ أنا طبيب - سجل عيادتك</button>
 <button class="btn-pat" onclick="document.getElementById('doctorsSec').scrollIntoView({behavior:'smooth'})">🤒 أنا مريض - احجز موعد</button>
