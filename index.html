@@ -72,6 +72,12 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 </div>
 <button onclick="installApp()">تثبيت</button>
 </div>
+  <div style="text-align:center; margin:10px 0; background:#e8f5e9; padding:10px; border-radius:12px; font-weight:bold; color:#1b5e20;">✅ تم تثبيت التطبيق <span id="downloadCount">457 </span> مرة<br><span style="font-size:13px; font-weight:normal;">انضم للأطباء والمرضى في ورقلة</span></div>
+<script>
+  let el = document.getElementById('downloadCount');
+  fetch('https://abacus.jasoncameron.dev/info/ayadati-3333/installs').then(r=>r.json()).then(d=>{ let total = d.value + 100; el.innerText = total; }).catch(e=>{});
+  document.addEventListener('click', function(e){ let txt = e.target.innerText || ''; if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّت')){ fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs').then(r=>r.json()).then(d=>{ el.innerText = d.value + 100; }); } });
+</script>
 <div class="top-btns">
 <button class="btn-doc" onclick="openModal('doctorModal')">👨‍⚕️ أنا طبيب - سجل عيادتك</button>
 <button class="btn-pat" onclick="document.getElementById('doctorsSec').scrollIntoView({behavior:'smooth'})">🤒 أنا مريض - احجز موعد</button>
