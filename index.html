@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عيادتي - ورقلة | حجز الأطباء</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-<meta name="theme-color" conten منt="#0a6c7a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<meta name="theme-color" content="#0a6c7a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
@@ -66,7 +66,6 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <div><b>عيادتي - Ayadati</b><br><small style="color:#666">⭐ 4.9 • مجاني • أطباء ورقلة</small></div>
 <button onclick="installApp()">تثبيت</button>
 </div>
-  <!-- عداد التحميلات يبان للناس -->
 <div style="text-align:center; margin:10px 0; background:#e8f5e9; padding:10px; border-radius:12px; font-weight:bold; color:#1b5e20;">
   ✅ تم تثبيت التطبيق <span id="downloadCount">100 </span> مرة
   <br><span style="font-size:13px; font-weight:normal;">انضم للأطباء والمرضى في ورقلة</span>
@@ -75,19 +74,12 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
   let el = document.getElementById('downloadCount');
   fetch('https://abacus.jasoncameron.dev/info/ayadati-3333/installs')
   .then(r=>r.json())
-  .then(d=>{
-    let total = d.value + 100;
-    el.innerText = total;
-  }).catch(e=>{});
-
+  .then(d=>{ let total = d.value + 100; el.innerText = total; }).catch(e=>{});
   document.addEventListener('click', function(e){
     let txt = e.target.innerText || '';
-if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّت')){
+    if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّت')){
       fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs')
-      .then(r=>r.json())
-      .then(d=>{
-        el.innerText = d.value + 100;
-      });
+      .then(r=>r.json()).then(d=>{ el.innerText = d.value + 100; });
     }
   });
 </script>
@@ -143,7 +135,7 @@ if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّ�
 <div class="modal" id="doctorModal">
 <div class="modal-box">
 <h3>👨‍⚕️ سجل كطبيب - ورقلة - مجاني لمدة شهر 🎉</h3>
-<p style="color:#666;font-size:13px">عمر معلوماتك، وراح نراجعو طلبك و نقبلوك بعد التأكد من الديبلوم.</p>
+<p style="color:#666;font-size:13px">عمر معلوماتك، وراح نراجعو طلبك و نقبلوك.</p>
 <input id="dName" placeholder="اسم الطبيب - مثال: د. أمين بن عيسى">
 <select id="dCat"><option value="general">طب عام</option><option value="dentist">أسنان</option><option value="cardio">قلب</option><option value="derma">جلد</option><option value="pedia">أطفال</option><option value="orl">أنف أذن حنجرة</option><option value="gyneco">نساء و توليد</option><option value="diabete">سكري و غدد</option><option value="ortho">عظام و مفاصل</option><option value="neuro">أعصاب</option><option value="clinic">عيادة</option></select>
 <input id="dSpec" placeholder="التخصص - مثال: طبيب أسنان">
@@ -152,9 +144,6 @@ if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّ�
 <label>أوقات العمل:</label>
 <select id="dHours"><option>السبت - الخميس: 08:00 - 17:00</option><option>كل يوم: 09:00 - 20:00</option><option>السبت - الأربعاء: 08:00 - 14:00</option><option>مساء فقط: 14:00 - 21:00</option></select>
 <input id="dDesc" placeholder="واش تعالج؟ مثال: ضغط، سكري، فحص عام">
-<input id="dImg" placeholder="رابط صورتك (اختياري)">
-<input id="dDiplome" placeholder="رابط صورة الديبلوم / بطاقة الطبيب - لازم">
-<p style="font-size:12px;color:#c00;margin:4px 0">⚠️ لازم تبعث صورة الديبلوم، بلا بيها مانقبلوكش. تقدر تبعثها في واتساب بعد التسجيل.</p>
 <div style="background:#e8f8f5;padding:12px;border-radius:10px;margin-top:10px;border:2px dashed #0a6c7a">
 <b>📍 موقع العيادة - مهم باش تخرج في الخريطة</b>
 <p id="locStatus" style="font-size:13px;color:#666;margin:6px 0">مازال ما حددتش موقعك</p>
@@ -220,7 +209,7 @@ if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّ�
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://hspjafubfjwflajvzvzg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_2W7A1gxSy-WrUD3cziEBvg_HjsLub4C";
+const SUPABASE_KEY = "PUT_YOUR_SUPABASE_KEY_HERE";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let doctors=[], pending=[], currentFilter='all', selectedPlan='free', selectedPrice=0, selectedTime='', currentDoctor=null;
 let doctorLat=null, doctorLng=null, mainMap=null, pickerMap=null, pickerMarker=null, mainMarkers=[];
@@ -356,11 +345,9 @@ async function registerDoctor(){
   const loc=document.getElementById('dLoc').value;
   const hours=document.getElementById('dHours').value;
   const desc=document.getElementById('dDesc').value.trim();
-  const img=document.getElementById('dImg').value.trim()||'https://cdn-icons-png.flaticon.com/512/3774/3774299.png';
-  const diplome=document.getElementById('dDiplome') ? document.getElementById('dDiplome').value.trim() : '';
+  const img='https://cdn-icons-png.flaticon.com/512/3774/3774299.png';
   const map_link=document.getElementById('dMapLink').value.trim()|| (doctorLat?`https://www.google.com/maps?q=${doctorLat},${doctorLng}`:'');
   if(!name||!phone){alert('عمر اسمك و رقم واتساب');return;}
-  if(!diplome){ if(!confirm('ما حطيتش رابط الديبلوم! راح نطلبو منك في واتساب. تكمل؟')) return; }
   if(!doctorLat && !map_link){ if(!confirm('ما حددتش موقعك! المريض ما راح يلقاك في الخريطة. تكمل بلا موقع؟')) return; }
   let payload={name,cat,spec,price,phone,loc,hours,desc,img,status:'pending',map_link};
   if(doctorLat) {payload.lat=doctorLat; payload.lng=doctorLng;}
@@ -375,7 +362,6 @@ async function registerDoctor(){
   `التخصص: ${spec}%0A` +
   `هاتف الطبيب: ${phone}%0A` +
   `العنوان: ${loc}%0A` +
-  `الديبلوم: ${diplome || 'مازال ما بعثوش - اطلبو منو'}%0A` +
   `الموقع: ${map_link || 'ماكاش'}%0A%0A` +
   `⏳ راهو قيد المراجعة، ما يبانش حتى تقبلو انت.`;
   window.open(`https://wa.me/213668067974?text=${msg}`, "_blank");
@@ -386,7 +372,7 @@ async function registerDoctor(){
   document.getElementById('subSec').scrollIntoView({behavior:'smooth'});
   doctorLat=null; doctorLng=null; document.getElementById('locStatus').innerText='مازال ما حددتش موقعك';
   await loadDoctors();
-  alert('✅ طلبك تبعث! و راح يوصلو واتساب للأدمن للمراجعة. ابعث صورة الديبلوم في واتساب باش نقبلوك بسرعة.');
+  alert('✅ طلبك تبعث! راح نتواصلو معاك في واتساب.');
 }
 function renderDoctors(){
   const q=(document.getElementById('searchInput').value||'').toLowerCase();
@@ -442,7 +428,7 @@ function payNow(pack){openModal('payModal');}
 function selectPlan(plan,price,el){selectedPlan=plan;selectedPrice=price;}
 function payMethod(m){}
 function sendReceipt(){const phone=document.getElementById('doctorPhonePay')?.value?.trim();if(!phone){alert('دخل رقم واتساب تاعك');return;}const msg=`سلام، انا طبيب سجلت في عيادتي - عرض مجاني لمدة شهر. رقمي: ${phone}`;window.open(`https://wa.me/213668067974?text=${encodeURIComponent(msg)}`,'_blank');}
-function openAdmin(){const pass=prompt('دخل كود الأدمن:');if(pass==='Admine@160988!'){document.getElementById('adminPanel').style.display='block';renderAdmin();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}else if(pass!==null){alert('الكود غالط');}}
+function openAdmin(){const pass=prompt('دخل كود الأدمن:');if(pass==='PUT_YOUR_ADMIN_PASSWORD_HERE'){document.getElementById('adminPanel').style.display='block';renderAdmin();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}else if(pass!==null){alert('الكود غالط');}}
 function renderAdmin(){
   document.getElementById('adminCount').innerText=pending.length;
   const list=document.getElementById('adminList');
