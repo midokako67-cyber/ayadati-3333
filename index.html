@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عيادتي - ورقلة | حجز الأطباء</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="IMG_20261128_221120.jpg">
-<link rel="icon" type="image/jpeg" href="IMG_20261128_221120.jpg">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <meta name="theme-color" content="#0a6c7a">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -14,7 +13,6 @@
 body{margin:0;background:#f0f7f7;padding-bottom:80px}
 header{background:#0a6c7a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .logo{font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px}.logo span{color:#00e5a0}
-.logo img{width:42px;height:42px;background:#fff;border-radius:10px;padding:3px;object-fit:cover}
 .top-btns{display:flex;gap:8px;padding:10px}
 .top-btns button{flex:1;padding:14px;border-radius:12px;border:none;font-weight:bold;cursor:pointer;font-size:15px}
 .btn-doc{background:#0a6c7a;color:#fff}.btn-pat{background:#ffb703;color:#111}
@@ -49,7 +47,6 @@ header{background:#0a6c7a;color:#fff;padding:14px;display:flex;justify-content:s
 .dash{background:#fff;margin:10px;padding:15px;border-radius:14px;display:none;border:2px solid #25D366}
 .sub-box{background:#fff;margin:10px;padding:18px;border-radius:14px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .sub-card{border:2px solid #0a6c7a;border-radius:12px;padding:14px;margin:10px 0;background:#e8f8f5}
-.sub-card.vip{border-color:#ffb703;background:#fff8e1}
 .sub-btn{border:none;padding:12px 20px;border-radius:9px;font-weight:bold;width:100%;cursor:pointer;font-size:15px}
 footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:15px}
 .whatsapp{position:fixed;bottom:75px;left:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:99}
@@ -64,26 +61,17 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 </style>
 </head>
 <body>
-<header><div class="logo"><img src="IMG_20261128_221120.jpg" alt="عيادتي">🩺 عيادتي <span>- ورقلة 🌴</span></div><button onclick="installApp()" style="background:#ffb703;border:none;padding:8px 12px;border-radius:8px;font-weight:bold">📲 ثبّت التطبيق</button></header>
+<header><div class="logo">عيادتي <span>- ورقلة 🌴</span></div><button onclick="installApp()" style="background:#ffb703;border:none;padding:8px 12px;border-radius:8px;font-weight:bold">📲 ثبّت التطبيق</button></header>
 <div class="install-banner" id="installBanner">
-<div style="display:flex;align-items:center;gap:10px">
-<img src="IMG_20261128_221120.jpg" style="width:48px;height:48px;background:#fff;border-radius:12px;border:1px solid #eee;object-fit:cover">
 <div><b>عيادتي - Ayadati</b><br><small style="color:#666">⭐ 4.9 • مجاني • أطباء ورقلة</small></div>
-</div>
 <button onclick="installApp()">تثبيت</button>
 </div>
-  <div style="text-align:center; margin:10px 0; background:#e8f5e9; padding:10px; border-radius:12px; font-weight:bold; color:#1b5e20;">✅ تم تثبيت التطبيق <span id="downloadCount">457 </span> مرة<br><span style="font-size:13px; font-weight:normal;">انضم للأطباء والمرضى في ورقلة</span></div>
-<script>
-  let el = document.getElementById('downloadCount');
-  fetch('https://abacus.jasoncameron.dev/info/ayadati-3333/installs').then(r=>r.json()).then(d=>{ let total = d.value + 100; el.innerText = total; }).catch(e=>{});
-  document.addEventListener('click', function(e){ let txt = e.target.innerText || ''; if(txt.includes('ثبت') || txt.includes('تثبيت') || txt.includes('ثبّت')){ fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs').then(r=>r.json()).then(d=>{ el.innerText = d.value + 100; }); } });
-</script>
 <div class="top-btns">
 <button class="btn-doc" onclick="openModal('doctorModal')">👨‍⚕️ أنا طبيب - سجل عيادتك</button>
 <button class="btn-pat" onclick="document.getElementById('doctorsSec').scrollIntoView({behavior:'smooth'})">🤒 أنا مريض - احجز موعد</button>
 </div>
 <input class="search" id="searchInput" placeholder="🔍 حوس على طبيب في ورقلة، تخصص..." oninput="renderDoctors()">
-<div class="banner"><h2>أطباء ورقلة وسط في تطبيق واحد 🌴</h2><p>المريض يحجز مجاناً</p><p style="font-size:13px;margin-top:8px">⭐ أول 7 أيام مجاناً للأطباء الجدد في ورقلة</p></div>
+<div class="banner"><h2>أطباء ورقلة وسط في تطبيق واحد 🌴</h2><p>المريض يحجز مجاناً</p><p style="font-size:13px;margin-top:8px">⭐ مجاني لمدة شهر كامل للأطباء الجدد في ورقلة 🎉</p></div>
 <div class="big-cta"><div style="font-size:18px;font-weight:bold">🚨 راك مريض في ورقلة؟</div><div style="font-size:13px;opacity:.8;margin-top:4px">احجز موعدك وروح للعيادة بالـ GPS كيما Yassir</div><button onclick="document.getElementById('doctorsSec').scrollIntoView({behavior:'smooth'})">📍 احجز طبيبك الآن - مجاني</button></div>
 <div class="map-box">
 <h3 style="margin:5px">📍 خريطة العيادات - ورقلة وسط <span id="mapCount" style="font-size:13px;color:#0a6c7a"></span></h3>
@@ -121,43 +109,27 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 </div>
 <div class="container" id="subSec" style="display:none">
 <div class="sub-box">
-<h2>💎 فعّل عيادتك بمبلغ رمزي - للأطباء فقط 🔒</h2>
-<p style="color:#666">جرب 7 أيام مجاناً، بعدها غير <b>1000 دج</b> في الشهر - حق قهوة ☕<br>🟢 المرضى يحجزو مجاناً - انت تخلص الاشتراك برك</p>
-<div class="sub-card"><h4 style="margin:0">📅 اشتراك شهري</h4><h2 style="color:#0a6c7a;margin:5px 0">1000 دج فقط / شهر</h2><p style="font-size:13px;line-height:1.7">✅ عيادتك تبان لكل المرضى في ورقلة<br>✅ مواعيد غير محدودة<br>✅ GPS + واتساب<br>✅ تتلقى حجوزات كل يوم</p><button class="sub-btn" style="background:#0a6c7a;color:#fff" onclick="payNow('شهري 1000 دج')">اشترك بـ 1000 دج</button></div>
-<div class="sub-card vip"><h4 style="margin:0">⭐ اشتراك سنوي - الأفضل 🔥</h4><h2 style="margin:5px 0">10000 دج / سنة كاملة</h2><p style="font-size:13px;line-height:1.7">تدفع 10 أشهر وتربح شهرين مجاناً<br>✅ تبان هو الأول في البحث<br>✅ نجمة VIP ⭐ بجانب اسمك<br>✅ دعم أولوية في واتساب</p><button class="sub-btn" style="background:#ffb703" onclick="payNow('سنوي 10000 دج')">اشترك سنة كاملة - وفّر 2000 دج</button></div>
+<h2>💎 فعّل عيادتك - مجاني لمدة شهر 🎉</h2>
+<p style="color:#666">سجل ذرك، واستعمل التطبيق مجاناً لمدة شهر كامل<br>🟢 المرضى يحجزو مجاناً - وانت تخدم مجاناً لمدة شهر</p>
+<div class="sub-card"><h4 style="margin:0">🎉 عرض الافتتاح - ورقلة</h4><h2 style="color:#0a6c7a;margin:5px 0">0 دج / لمدة شهر كامل</h2><p style="font-size:13px;line-height:1.7">✅ عيادتك تبان لكل المرضى في ورقلة<br>✅ مواعيد غير محدودة<br>✅ GPS + واتساب<br>✅ تتلقى حجوزات كل يوم</p><button class="sub-btn" style="background:#25D366;color:#fff" onclick="openModal('doctorModal')">سجل مجاناً لمدة شهر ✅</button></div>
 </div>
 </div>
-<div id="paySection" style="display:none;background:#fff;margin:10px;padding:18px;border-radius:16px;border:2px solid #FFC107">
-<h2 style="text-align:center">💳 اشتراك الطبيب - ورقلة وسط</h2>
-<p style="text-align:center;color:#666;font-size:13px">اختر الباقة، خلص، وفعّل حسابك - 🔒 للأطباء فقط</p>
-<div style="display:flex;gap:10px">
-<div onclick="selectPlan('month',1000,this)" class="plan-card" style="flex:1;border:2px solid #25D366;border-radius:12px;padding:12px;text-align:center;background:#f0fff4;cursor:pointer"><b>1 شهر</b><br><span style="font-size:22px;font-weight:bold">1000 دج</span><br><span style="font-size:12px;color:#666">تجرب التطبيق</span><br><span style="background:#25D366;color:#fff;padding:3px 8px;border-radius:10px;font-size:11px">الأكثر طلبا</span></div>
-<div onclick="selectPlan('3months',2500,this)" class="plan-card" style="flex:1;border:1px solid #ddd;border-radius:12px;padding:12px;text-align:center;cursor:pointer"><b>3 أشهر</b><br><span style="font-size:22px;font-weight:bold">2500 دج</span><br><span style="font-size:12px;color:#666">توفّر 500 دج</span><br><span style="background:#FFC107;padding:3px 8px;border-radius:10px;font-size:11px">🔥 وفّر 17%</span></div>
-<div onclick="selectPlan('year',10000,this)" class="plan-card" style="flex:1;border:1px solid #ddd;border-radius:12px;padding:12px;text-align:center;cursor:pointer"><b>1 سنة</b><br><span style="font-size:22px;font-weight:bold">10000 دج</span><br><span style="font-size:12px;color:#666">توفّر 2000 دج</span><br><span style="background:#111;color:#fff;padding:3px 8px;border-radius:10px;font-size:11px">VIP</span></div>
-</div>
-<h3 style="margin-top:16px">كيفاش تخلص؟ اختر طريقة:</h3>
-<div style="display:flex;flex-direction:column;gap:8px">
-<button onclick="payMethod('EDAHAB')" style="padding:12px;border:2px solid #FFC107;background:#fff8e1;border-radius:10px;text-align:right;font-weight:bold">💛 EDAHAB - البطاقة الذهبية →</button>
-<button onclick="payMethod('BARIDIMOB')" style="padding:12px;border:1px solid #ddd;background:#fff;border-radius:10px;text-align:right;font-weight:bold">💙 BaridiMob - بريدي موب →</button>
-<button onclick="payMethod('CCP')" style="padding:12px;border:1px solid #ddd;background:#fff;border-radius:10px;text-align:right;font-weight:bold">🏦 CCP / تحويل بنكي →</button>
-<button onclick="payMethod('CASH')" style="padding:12px;border:1px solid #ddd;background:#fff;border-radius:10px;text-align:right;font-weight:bold">💵 كاش - نجي ليك في ورقلة وسط →</button>
-</div>
-<div id="payDetails" style="display:none;background:#f8f9fa;padding:14px;border-radius:12px;margin-top:12px"><div id="payInfo"></div><p style="font-size:13px;color:#666;margin-top:8px">بعد ما تخلص، صور الوصل وابعثو هنا:</p><input type="file" id="receiptFile" accept="image/*" style="width:100%;padding:10px;background:#fff;border:1px dashed #aaa;border-radius:8px"><input id="doctorPhonePay" placeholder="رقم واتساب تاعك" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ddd;margin-top:8px"><button onclick="sendReceipt()" style="width:100%;background:#25D366;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;margin-top:10px;font-size:16px">📤 بعث الوصل واطلب التفعيل</button><p id="payMsg" style="text-align:center;font-weight:bold"></p></div>
-</div>
+<div id="paySection" style="display:none"></div>
 <div class="modal" id="doctorModal">
 <div class="modal-box">
-<h3>👨‍⚕️ سجل كطبيب - ورقلة - 7 أيام مجاناً</h3>
-<p style="color:#666;font-size:13px">عمر معلوماتك، وراح نراجعو طلبك و نقبلوك.</p>
+<h3>👨‍⚕️ سجل كطبيب - ورقلة - مجاني لمدة شهر 🎉</h3>
+<p style="color:#666;font-size:13px">عمر معلوماتك، وراح نراجعو طلبك و نقبلوك بعد التأكد من الديبلوم.</p>
 <input id="dName" placeholder="اسم الطبيب - مثال: د. أمين بن عيسى">
 <select id="dCat"><option value="general">طب عام</option><option value="dentist">أسنان</option><option value="cardio">قلب</option><option value="derma">جلد</option><option value="pedia">أطفال</option><option value="orl">أنف أذن حنجرة</option><option value="gyneco">نساء و توليد</option><option value="diabete">سكري و غدد</option><option value="ortho">عظام و مفاصل</option><option value="neuro">أعصاب</option><option value="clinic">عيادة</option></select>
 <input id="dSpec" placeholder="التخصص - مثال: طبيب أسنان">
-<input id="dPrice" type="number" placeholder="سعر الفحص بالدج - مثال: 3000">
 <input id="dPhone" placeholder="رقم واتساب تاعك - مثال: 0668067974">
 <select id="dLoc"><option>ورقلة وسط - شارع محمد خميستي</option><option>ورقلة وسط - حي النصر</option><option>ورقلة - الرويسات</option><option>ورقلة - سيدي خويلد</option><option>ورقلة - النقوسة</option><option>ورقلة - حاسي مسعود</option><option>ورقلة - بوعامر</option></select>
 <label>أوقات العمل:</label>
 <select id="dHours"><option>السبت - الخميس: 08:00 - 17:00</option><option>كل يوم: 09:00 - 20:00</option><option>السبت - الأربعاء: 08:00 - 14:00</option><option>مساء فقط: 14:00 - 21:00</option></select>
 <input id="dDesc" placeholder="واش تعالج؟ مثال: ضغط، سكري، فحص عام">
 <input id="dImg" placeholder="رابط صورتك (اختياري)">
+<input id="dDiplome" placeholder="رابط صورة الديبلوم / بطاقة الطبيب - لازم">
+<p style="font-size:12px;color:#c00;margin:4px 0">⚠️ لازم تبعث صورة الديبلوم، بلا بيها مانقبلوكش. تقدر تبعثها في واتساب بعد التسجيل.</p>
 <div style="background:#e8f8f5;padding:12px;border-radius:10px;margin-top:10px;border:2px dashed #0a6c7a">
 <b>📍 موقع العيادة - مهم باش تخرج في الخريطة</b>
 <p id="locStatus" style="font-size:13px;color:#666;margin:6px 0">مازال ما حددتش موقعك</p>
@@ -196,9 +168,8 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 </div>
 <div class="modal" id="payModal">
 <div class="modal-box" style="text-align:center">
-<h3>💳 تفعيل الاشتراك - <span id="payPack"></span></h3>
-<p style="line-height:1.8;font-size:14px">1️⃣ ابعث المبلغ في:<br><b>BaridiMob: 0668067974</b><br><b>CCP: 12312474 Clé 73</b><br><br>2️⃣ صوّر الوصل<br>3️⃣ ابعثو في واتساب</p>
-<a href="https://wa.me/213668067974?text=سلام، خلصت اشتراك عيادتي، هاهو الوصل" target="_blank" style="display:block;background:#25D366;color:#fff;padding:13px;border-radius:10px;text-decoration:none;font-weight:bold">📲 ابعث الوصل الآن</a>
+<h3>🎉 اشتراكك مجاني لمدة شهر</h3>
+<p style="line-height:1.8;font-size:14px">سجلت بنجاح! راح نتواصلو معاك في واتساب باش نفعّلوك.<br>مجاني 100% لمدة شهر كامل.</p>
 <button onclick="closeModal('payModal')" style="width:100%;padding:10px;margin-top:8px;background:#eee;border:none;border-radius:10px">إغلاق</button>
 </div>
 </div>
@@ -206,7 +177,7 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <div id="adminPanel" style="display:none;background:#fff;margin:10px;padding:18px;border-radius:16px;border:2px solid #111">
 <h2 style="text-align:center">👨‍💼 لوحة الأدمن - ورقلة</h2>
 <p style="text-align:center;color:#666;font-size:13px">عندك <span id="adminCount">0</span> طلب جديد</p>
-<div style="background:#FFF8E1;padding:12px;border-radius:10px;font-size:13px;line-height:1.8;text-align:center;margin-bottom:12px"><b>💰 معلوماتك - ليك برك 🔒</b><br>📞 هاتفك: <b>0668067974</b><br>💳 CCP: <b>12312474 Clé 73</b><br>📱 بريدي موب: <b>0668067974</b><br>💵 اشتراك الطبيب: <b>1000 دج</b> | 🟢 المريض: <b>مجاني</b></div>
+<div style="background:#FFF8E1;padding:12px;border-radius:10px;font-size:13px;line-height:1.8;text-align:center;margin-bottom:12px"><b>معلوماتك - ليك برك 🔒</b><br>📞 هاتفك: <b>0668067974</b><br>💳 CCP: <b>12312474 Clé 73</b><br>📱 بريدي موب: <b>0668067974</b><br>💵 اشتراك الطبيب: <b>مجاني لمدة شهر 🎉</b> | 🟢 المريض: <b>مجاني</b></div>
 <h3>⏳ طلبات الاشتراك - لازم تقبلهم</h3>
 <div id="adminList"></div>
 <h3 style="margin-top:18px">الأطباء المقبولين ✅</h3>
@@ -226,7 +197,7 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 const SUPABASE_URL = "https://hspjafubfjwflajvzvzg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_2W7A1gxSy-WrUD3cziEBvg_HjsLub4C";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let doctors=[], pending=[], currentFilter='all', selectedPlan='month', selectedPrice=1000, selectedTime='', currentDoctor=null;
+let doctors=[], pending=[], currentFilter='all', selectedPlan='free', selectedPrice=0, selectedTime='', currentDoctor=null;
 let doctorLat=null, doctorLng=null, mainMap=null, pickerMap=null, pickerMarker=null, mainMarkers=[];
 const OUARGLA = [31.949, 5.325];
 function getDoctorCoords(d, idx){
@@ -242,6 +213,9 @@ function getDoctorCoords(d, idx){
   if(loc.includes('نقوسة')) return [31.965, 5.290];
   if(loc.includes('خويلد')) return [31.985, 5.310];
   if(loc.includes('حاسي')) return [31.680, 5.400];
+  if(loc.includes('جزيرة')) return [31.945, 5.335];
+  if(loc.includes('حواس')) return [31.952, 5.328];
+  if(loc.includes('خفجي')) return [31.958, 5.312];
   const off=(idx%7)*0.004;
   return [31.949+off, 5.325+((idx%5)-2)*0.005];
 }
@@ -257,7 +231,7 @@ function updateMapMarkers(){
   doctors.forEach((d,idx)=>{
     const c=getDoctorCoords(d,idx);
     const marker=L.marker(c).addTo(mainMap);
-    marker.bindPopup(`<b>${d.name}</b><br>${d.spec}<br>📍 ${d.loc}<br>💰 ${d.price} دج<br><button onclick="openBooking(${d.id})" style="background:#0a6c7a;color:#fff;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;font-weight:bold">📅 احجز</button> <a href="https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}" target="_blank" style="background:#25D366;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:bold">🧭 روح ليه</a>`);
+    marker.bindPopup(`<b>${d.name}</b><br>${d.spec}<br>📍 ${d.loc}<br><button onclick="openBooking(${d.id})" style="background:#0a6c7a;color:#fff;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;font-weight:bold">📅 احجز</button> <a href="https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}" target="_blank" style="background:#25D366;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:bold">🧭 روح ليه</a>`);
     mainMarkers.push(marker);
   });
   const el=document.getElementById('mapCount');
@@ -296,28 +270,28 @@ function confirmPicker(){
   openModal('doctorModal');
   document.getElementById('locStatus').innerHTML='✅ تم تحديد موقعك من الخريطة: '+doctorLat.toFixed(5)+', '+doctorLng.toFixed(5);
 }
-const SEED_DOCTORS=[
-{name:"د. عباس محمد جمال",cat:"general",spec:"طب عام",price:"3000",phone:"",loc:"ورقلة وسط - عيادة العافية",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - فحص طبي و علاج",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. قدري عبد السلام",cat:"general",spec:"طب عام",price:"3000",phone:"0669106933",loc:"ورقلة - الرويسات",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - ECG - إيكو - عيادة الترياق",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. بتيش علاء الدين",cat:"general",spec:"طب عام - حجامة",price:"3000",phone:"",loc:"ورقلة وسط - حي النصر",hours:"كل يوم: 09:00 - 20:00",desc:"طب عام - ميزوثيرابي - حجامة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. مريڨة",cat:"orl",spec:"أنف أذن حنجرة",price:"3500",phone:"",loc:"ورقلة وسط - Rue Si El Houas",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أمراض الأذن و الأنف و الحنجرة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. بروجة",cat:"orl",spec:"أنف أذن حنجرة",price:"3500",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عيادة الأنف و الأذن و الحنجرة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"عيادة مايا",cat:"orl",spec:"أنف أذن حنجرة",price:"3500",phone:"0558051009",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عيادة الأنف و الأذن و الحنجرة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. مشري إبراهيم",cat:"orl",spec:"أنف أذن حنجرة",price:"3500",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أخصائي أنف أذن حنجرة - 4.6 Google",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"مصحة عادة ADA",cat:"clinic",spec:"عيادة جراحية",price:"5000",phone:"",loc:"ورقلة وسط - حي النصر الخفجي",hours:"كل يوم: 09:00 - 20:00",desc:"مصحة جراحية - سكانير",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"عيادة إديا EDYA",cat:"clinic",spec:"عيادة طبية",price:"3000",phone:"0660397474",loc:"ورقلة وسط",hours:"كل يوم: 09:00 - 20:00",desc:"عيادة طبية - ورقلة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"مصحة هيدوب",cat:"clinic",spec:"عيادة طبية",price:"3000",phone:"0659549405",loc:"ورقلة وسط",hours:"كل يوم: 09:00 - 20:00",desc:"مصحة طبية - ورقلة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. محمد فوزي صديقي",cat:"pedia",spec:"طب أطفال",price:"3000",phone:"029682755",loc:"ورقلة - تقرت - حي الزهراء 52",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب أطفال و جراحة أطفال",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. بن ساسي بن منصور",cat:"pedia",spec:"طب أطفال",price:"3000",phone:"029701780",loc:"ورقلة وسط - CITE BAHMID N°12",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب أطفال و جراحة أطفال",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. بن تواتي مروان",cat:"general",spec:"طب عام",price:"3000",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - عيادة الشفاء",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. مساعدية",cat:"ortho",spec:"عظام و مفاصل",price:"4000",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عظام و مفاصل - روماتيزم",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. قدة هشام",cat:"cardio",spec:"قلب و شرايين",price:"4000",phone:"0657539292",loc:"ورقلة وسط - مركز طب القلب",hours:"السبت - الخميس: 08:00 - 17:00",desc:"مختص قلب و شرايين - ECG - إيكو قلب",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. بن صغير إكرام",cat:"cardio",spec:"قلب و شرايين",price:"4000",phone:"0697359898",loc:"ورقلة وسط - عيادة نبض الحياة",hours:"السبت - الخميس: 08:00 - 17:00",desc:"مختصة قلب و شرايين",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. كاهينة عمرود",cat:"gyneco",spec:"نساء و توليد",price:"3500",phone:"0665129082",loc:"ورقلة وسط - حي أحمد تمام",hours:"السبت - الخميس: 08:00 - 17:00",desc:"نساء و توليد - متابعة الحمل - إيكو",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. سويعي",cat:"gyneco",spec:"نساء و توليد",price:"3500",phone:"",loc:"ورقلة وسط - مجمع لينا الطبي",hours:"السبت - الخميس: 08:00 - 17:00",desc:"نساء و توليد",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. خنفر سلمى",cat:"diabete",spec:"سكري و غدد",price:"3500",phone:"",loc:"ورقلة وسط - مجمع لينا الطبي",hours:"السبت - الخميس: 08:00 - 17:00",desc:"غدد - سكري - غدة درقية",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. عنو بوبكر صديق",cat:"ortho",spec:"جراحة عظام",price:"4500",phone:"",loc:"ورقلة وسط - مجمع لينا الطبي",hours:"السبت - الخميس: 08:00 - 17:00",desc:"جراحة العظام و المفاصل",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
-{name:"د. رانيا دوب",cat:"general",spec:"طب داخلي",price:"3000",phone:"0784228684",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب داخلي - طب عام",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+  const SEED_DOCTORS=[
+{name:"د. عباس محمد جمال",cat:"general",spec:"طب عام",price:"0",phone:"",loc:"ورقلة وسط - عيادة العافية",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - فحص طبي و علاج",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. قدري عبد السلام",cat:"general",spec:"طب عام",price:"0",phone:"0669106933",loc:"ورقلة - الرويسات",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - ECG - إيكو - عيادة الترياق",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. بتيش علاء الدين",cat:"general",spec:"طب عام - حجامة",price:"0",phone:"",loc:"ورقلة وسط - حي النصر",hours:"كل يوم: 09:00 - 20:00",desc:"طب عام - ميزوثيرابي - حجامة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. مريڨة",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"",loc:"ورقلة وسط - Rue Si El Houas",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أمراض الأذن و الأنف و الحنجرة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. بروجة",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عيادة الأنف و الأذن و الحنجرة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"عيادة مايا",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"0558051009",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عيادة الأنف و الأذن و الحنجرة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. مشري إبراهيم",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أخصائي أنف أذن حنجرة - 4.6 Google",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"مصحة عادة ADA",cat:"clinic",spec:"عيادة جراحية",price:"0",phone:"",loc:"ورقلة وسط - حي النصر الخفجي",hours:"كل يوم: 09:00 - 20:00",desc:"مصحة جراحية - سكانير",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"عيادة إديا EDYA",cat:"clinic",spec:"عيادة طبية",price:"0",phone:"0660397474",loc:"ورقلة وسط",hours:"كل يوم: 09:00 - 20:00",desc:"عيادة طبية - ورقلة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"مصحة هيدوب",cat:"clinic",spec:"عيادة طبية",price:"0",phone:"0659549405",loc:"ورقلة وسط",hours:"كل يوم: 09:00 - 20:00",desc:"مصحة طبية - ورقلة",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. محمد فوزي صديقي",cat:"pedia",spec:"طب أطفال",price:"0",phone:"029682755",loc:"ورقلة - تقرت - حي الزهراء 52",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب أطفال و جراحة أطفال",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. بن ساسي بن منصور",cat:"pedia",spec:"طب أطفال",price:"0",phone:"029701780",loc:"ورقلة وسط - CITE BAHMID N°12",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب أطفال و جراحة أطفال",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. بن تواتي مروان",cat:"general",spec:"طب عام",price:"0",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - عيادة الشفاء",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. مساعدية",cat:"ortho",spec:"عظام و مفاصل",price:"0",phone:"",loc:"ورقلة وسط - عيادة الشفاء",hours:"السبت - الخميس: 08:00 - 17:00",desc:"عظام و مفاصل - روماتيزم",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. جاب الله .A",cat:"dentist",spec:"جراحة وتجميل الأسنان",price:"0",phone:"0697371090",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"جراحة وتجميل الأسنان",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. نزار قبايلي محمد",cat:"orl",spec:"أنف أذن حنجرة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"أنف أذن حنجرة ORL",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. العلوي أمين",cat:"ortho",spec:"طب العظام والمفاصل",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب العظام والمفاصل",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"عيادة الشفاء الجماعية",cat:"clinic",spec:"طب عام - جراحة العظام",price:"0",phone:"",loc:"ورقلة - دوار الجزيرة",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب عام - جراحة العظام",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"عيادة الأسرة الطبية",cat:"clinic",spec:"عيادة عائلية",price:"0",phone:"",loc:"ورقلة وسط",hours:"كل يوم: 09:00 - 20:00",desc:"عيادة عائلية",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. خليف ح",cat:"pedia",spec:"طب الأطفال و حديثي الولادة",price:"0",phone:"",loc:"ورقلة وسط",hours:"السبت - الخميس: 08:00 - 17:00",desc:"طب الأطفال و حديثي الولادة - إيكوغراف",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
+{name:"د. بشوني كبلاني",cat:"pedia",spec:"جراحة الأطفال",price:"0",phone:"0662803640",loc:"ورقلة وسط - عيادة عادة حي النصر الخفجي",hours:"السبت - الخميس: 08:00 - 17:00",desc:"جراحة الأطفال - فتق، هضم، مسالك بولية، نمو",img:"https://cdn-icons-png.flaticon.com/512/3774/3774299.png",status:"approved"},
 ];
 async function loadDoctors(){
   const {data,error}=await supabaseClient.from('doctors').select('*').order('id',{ascending:false});
@@ -352,14 +326,16 @@ async function registerDoctor(){
   const name=document.getElementById('dName').value.trim();
   const cat=document.getElementById('dCat').value;
   const spec=document.getElementById('dSpec').value.trim()||cat;
-  const price=document.getElementById('dPrice').value||'3000';
+  const price='0';
   const phone=document.getElementById('dPhone').value.trim();
   const loc=document.getElementById('dLoc').value;
   const hours=document.getElementById('dHours').value;
   const desc=document.getElementById('dDesc').value.trim();
   const img=document.getElementById('dImg').value.trim()||'https://cdn-icons-png.flaticon.com/512/3774/3774299.png';
+  const diplome=document.getElementById('dDiplome') ? document.getElementById('dDiplome').value.trim() : '';
   const map_link=document.getElementById('dMapLink').value.trim()|| (doctorLat?`https://www.google.com/maps?q=${doctorLat},${doctorLng}`:'');
   if(!name||!phone){alert('عمر اسمك و رقم واتساب');return;}
+  if(!diplome){ if(!confirm('ما حطيتش رابط الديبلوم! راح نطلبو منك في واتساب. تكمل؟')) return; }
   if(!doctorLat && !map_link){ if(!confirm('ما حددتش موقعك! المريض ما راح يلقاك في الخريطة. تكمل بلا موقع؟')) return; }
   let payload={name,cat,spec,price,phone,loc,hours,desc,img,status:'pending',map_link};
   if(doctorLat) {payload.lat=doctorLat; payload.lng=doctorLng;}
@@ -369,27 +345,35 @@ async function registerDoctor(){
     const r2=await supabaseClient.from('doctors').insert([payload]); error=r2.error;
   }
   if(error){alert('كاين مشكل: '+error.message);return;}
+  const msg = `🔔 طلب طبيب جديد - عيادتي%0A%0A` +
+  `الاسم: ${name}%0A` +
+  `التخصص: ${spec}%0A` +
+  `هاتف الطبيب: ${phone}%0A` +
+  `العنوان: ${loc}%0A` +
+  `الديبلوم: ${diplome || 'مازال ما بعثوش - اطلبو منو'}%0A` +
+  `الموقع: ${map_link || 'ماكاش'}%0A%0A` +
+  `⏳ راهو قيد المراجعة، ما يبانش حتى تقبلو انت.`;
+  window.open(`https://wa.me/213668067974?text=${msg}`, "_blank");
   closeModal('doctorModal');
   document.getElementById('doctorDash').style.display='block';
   document.getElementById('dashInfo').innerHTML='👨‍⚕️ <b>'+name+'</b><br>📞 '+phone+'<br>📍 '+loc+(doctorLat?'<br>📍 موقعك تحدد ✅':'');
   document.getElementById('subSec').style.display='block';
-  document.getElementById('paySection').style.display='block';
   document.getElementById('subSec').scrollIntoView({behavior:'smooth'});
   doctorLat=null; doctorLng=null; document.getElementById('locStatus').innerText='مازال ما حددتش موقعك';
   await loadDoctors();
-  alert('✅ طلبك تبعث! دوك شوف مبلغ الاشتراك لتحت و خلص باش نفعّلوك');
+  alert('✅ طلبك تبعث! و راح يوصلو واتساب للأدمن للمراجعة. ابعث صورة الديبلوم في واتساب باش نقبلوك بسرعة.');
 }
 function renderDoctors(){
   const q=(document.getElementById('searchInput').value||'').toLowerCase();
   const list=document.getElementById('doctorList');
   const filtered=doctors.filter(d=>{const mf=currentFilter==='all'||d.cat===currentFilter; const ms=(d.name+' '+d.spec+' '+d.loc).toLowerCase().includes(q); return mf&&ms;});
-  const countEl=document.getElementById('filterCount');
-  if(countEl) countEl.innerText = currentFilter==='all' ? `عندنا ${filtered.length} طبيب في ورقلة` : `لقينا ${filtered.length} طبيب في هاذ التخصص`;
+  const fc=document.getElementById('filterCount');
+  if(fc) fc.innerText = filtered.length ? `لقينا ${filtered.length} طبيب` : '';
   if(filtered.length===0){list.innerHTML='<p style="text-align:center;color:#666;grid-column:1/-1">مازال ماكاش طبيب مقبول في هاد التخصص. سجل انت الأول 🔥</p>';return;}
-  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><p>${d.desc||''}</p><div class="loc">📍 ${d.loc}<br>🕐 ${d.hours}<br>💰 سعر الفحص: ${d.price} دج${d.lat?'<br>✅ موقعو في الخريطة':''}</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
+  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><p>${d.desc||''}</p><div class="loc">📍 ${d.loc}<br>🕐 ${d.hours}${d.lat?'<br>✅ موقعو في الخريطة':''}</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
 }
 function filterDoctors(cat,btn){currentFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDoctors();}
-function openBooking(id){currentDoctor=doctors.find(d=>d.id===id);if(!currentDoctor)return;document.getElementById('modalDoctor').innerText='احجز عند '+currentDoctor.name;document.getElementById('modalSpec').innerText=currentDoctor.spec+' - '+currentDoctor.price+' دج';selectedTime='';const slots=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];document.getElementById('timeSlots').innerHTML=slots.map(t=>`<button onclick="selectTime('${t}',this)">${t}</button>`).join('');openModal('bookingModal');}
+function openBooking(id){currentDoctor=doctors.find(d=>d.id===id);if(!currentDoctor)return;document.getElementById('modalDoctor').innerText='احجز عند '+currentDoctor.name;document.getElementById('modalSpec').innerText=currentDoctor.spec;selectedTime='';const slots=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];document.getElementById('timeSlots').innerHTML=slots.map(t=>`<button onclick="selectTime('${t}',this)">${t}</button>`).join('');openModal('bookingModal');}
 function selectTime(t,btn){selectedTime=t;document.querySelectorAll('.times button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
 function confirmBooking(){
   const pname=document.getElementById('patientName').value.trim();
@@ -429,16 +413,16 @@ function startNavigation(){
     window.open(`https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}`,'_blank');
   } else window.open('https://www.google.com/maps/dir/?api=1&destination=Ouargla','_blank');
 }
-function payNow(pack){document.getElementById('payPack').innerText=pack;openModal('payModal');}
-function selectPlan(plan,price,el){selectedPlan=plan;selectedPrice=price;document.querySelectorAll('.plan-card').forEach(c=>{c.style.border='1px solid #ddd';c.style.background='#fff';});el.style.border='2px solid #25D366';el.style.background='#f0fff4';}
-function payMethod(m){document.getElementById('payDetails').style.display='block';let txt='';if(m==='EDAHAB')txt='💛 EDAHAB / ذهبية: ابعث '+selectedPrice+' دج - تواصل معنا في واتساب للتأكيد';if(m==='BARIDIMOB')txt='💙 BaridiMob: 0668067974 - ابعث '+selectedPrice+' دج';if(m==='CCP')txt='🏦 CCP: 12312474 Clé 73 - ابعث '+selectedPrice+' دج';if(m==='CASH')txt='💵 كاش: نجي ليك في ورقلة وسط - '+selectedPrice+' دج';document.getElementById('payInfo').innerHTML='<b>'+txt+'</b>';document.getElementById('payDetails').scrollIntoView({behavior:'smooth'});}
-function sendReceipt(){const phone=document.getElementById('doctorPhonePay').value.trim();if(!phone){alert('دخل رقم واتساب تاعك');return;}const msg=`سلام، انا طبيب خلصت اشتراك ${selectedPlan} - ${selectedPrice} دج. رقمي: ${phone}. راح نبعث الوصل`;window.open(`https://wa.me/213668067974?text=${encodeURIComponent(msg)}`,'_blank');document.getElementById('payMsg').innerText='✅ روح لواتساب و ابعث الوصل';}
+function payNow(pack){openModal('payModal');}
+function selectPlan(plan,price,el){selectedPlan=plan;selectedPrice=price;}
+function payMethod(m){}
+function sendReceipt(){const phone=document.getElementById('doctorPhonePay')?.value?.trim();if(!phone){alert('دخل رقم واتساب تاعك');return;}const msg=`سلام، انا طبيب سجلت في عيادتي - عرض مجاني لمدة شهر. رقمي: ${phone}`;window.open(`https://wa.me/213668067974?text=${encodeURIComponent(msg)}`,'_blank');}
 function openAdmin(){const pass=prompt('دخل كود الأدمن:');if(pass==='Ayadati@2026!'){document.getElementById('adminPanel').style.display='block';renderAdmin();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}else if(pass!==null){alert('الكود غالط');}}
 function renderAdmin(){
   document.getElementById('adminCount').innerText=pending.length;
   const list=document.getElementById('adminList');
   if(pending.length===0)list.innerHTML='<p style="text-align:center;color:#666">ماكاش طلبات جديدة ✅</p>';
-  else list.innerHTML=pending.map(d=>`<div class="admin-card"><b>${d.name}</b> - ${d.spec}<br>📞 ${d.phone}<br>📍 ${d.loc} | 💰 ${d.price} دج<br>${d.lat?`📍 موقعو تحدد: ${parseFloat(d.lat).toFixed(4)}, ${parseFloat(d.lng).toFixed(4)} <a href="https://www.google.com/maps?q=${d.lat},${d.lng}" target="_blank">شوفو</a>`:'⚠️ ما حددش موقعو'}<br><div style="display:flex;gap:8px;margin-top:8px"><button onclick="approveDoctor(${d.id})" style="flex:1;background:#25D366;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">✅ قبول</button><button onclick="rejectDoctor(${d.id})" style="flex:1;background:#e74c3c;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">❌ رفض</button></div></div>`).join('');
+  else list.innerHTML=pending.map(d=>`<div class="admin-card"><b>${d.name}</b> - ${d.spec}<br>📞 ${d.phone}<br>📍 ${d.loc}<br>${d.lat?`📍 موقعو تحدد: ${parseFloat(d.lat).toFixed(4)}, ${parseFloat(d.lng).toFixed(4)} <a href="https://www.google.com/maps?q=${d.lat},${d.lng}" target="_blank">شوفو</a>`:'⚠️ ما حددش موقعو'}<br><div style="display:flex;gap:8px;margin-top:8px"><button onclick="approveDoctor(${d.id})" style="flex:1;background:#25D366;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">✅ قبول</button><button onclick="rejectDoctor(${d.id})" style="flex:1;background:#e74c3c;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:bold">❌ رفض</button></div></div>`).join('');
   const appr=document.getElementById('adminApprovedList');
   if(doctors.length===0)appr.innerHTML='<p style="text-align:center;color:#666">مازال ماكاش طبيب مقبول</p>';
   else appr.innerHTML=doctors.map(d=>`<div class="admin-card">✅ <b>${d.name}</b> - ${d.spec} - ${d.phone} ${d.lat?'📍':''} <button onclick="rejectDoctor(${d.id})" style="background:#e74c3c;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:8px">حذف</button></div>`).join('');
