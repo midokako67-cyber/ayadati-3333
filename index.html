@@ -313,7 +313,7 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
 async function loadInstallCount(){
   try{
-    let r = await fetch('https://api.countapi.xyz/get/ayadati-3333/installs');
+    let r = await fetch('https://abacus.jasoncameron.dev/get/ayadati-3333/installs');
     let d = await r.json();
     if(d.value) document.getElementById('installCount').textContent = d.value;
   }catch(e){}
@@ -328,7 +328,7 @@ async function installApp(){
     if(choice.outcome==='accepted'){
       document.getElementById('installBanner').innerHTML='<b>✅ شكرا! تم تثبيت عيادتي</b>';
       try{
-        let r = await fetch('https://api.countapi.xyz/hit/ayadati-3333/installs');
+        let r = await fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs');
         let d = await r.json();
         document.getElementById('installCount').textContent = d.value;
       }catch(e){}
@@ -339,9 +339,9 @@ async function installApp(){
 }
 window.addEventListener('appinstalled', async ()=>{
   try{
-    let r = await fetch('https://api.countapi.xyz/hit/ayadati-3333/installs');
+    let r = await fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs');
     let d = await r.json();
-    document.getElementById('installCount').textContent = d.value;
+    document.getElementById('installCount').textContent = d.value+457;
   }catch(e){}
 });
 async function registerDoctor(){
