@@ -331,10 +331,8 @@ async function registerDoctor(){
   const hours=document.getElementById('dHours').value;
   const desc=document.getElementById('dDesc').value.trim();
   const img=document.getElementById('dImg').value.trim()||'https://cdn-icons-png.flaticon.com/512/3774/3774299.png';
-  const diplome=document.getElementById('dDiplome') ? document.getElementById('dDiplome').value.trim() : '';
   const map_link=document.getElementById('dMapLink').value.trim()|| (doctorLat?`https://www.google.com/maps?q=${doctorLat},${doctorLng}`:'');
   if(!name||!phone){alert('عمر اسمك و رقم واتساب');return;}
-  if(!diplome){ if(!confirm('ما حطيتش رابط الديبلوم! راح نطلبو منك في واتساب. تكمل؟')) return; }
   if(!doctorLat && !map_link){ if(!confirm('ما حددتش موقعك! المريض ما راح يلقاك في الخريطة. تكمل بلا موقع؟')) return; }
   let payload={name,cat,spec,price,phone,loc,hours,desc,img,status:'pending',map_link};
   if(doctorLat) {payload.lat=doctorLat; payload.lng=doctorLng;}
@@ -349,7 +347,6 @@ async function registerDoctor(){
   `التخصص: ${spec}%0A` +
   `هاتف الطبيب: ${phone}%0A` +
   `العنوان: ${loc}%0A` +
-  `الديبلوم: ${diplome || 'مازال ما بعثوش - اطلبو منو'}%0A` +
   `الموقع: ${map_link || 'ماكاش'}%0A%0A` +
   `⏳ راهو قيد المراجعة، ما يبانش حتى تقبلو انت.`;
   window.open(`https://wa.me/213668067974?text=${msg}`, "_blank");
@@ -360,7 +357,7 @@ async function registerDoctor(){
   document.getElementById('subSec').scrollIntoView({behavior:'smooth'});
   doctorLat=null; doctorLng=null; document.getElementById('locStatus').innerText='مازال ما حددتش موقعك';
   await loadDoctors();
-  alert('✅ طلبك تبعث! و راح يوصلو واتساب للأدمن للمراجعة. ابعث صورة الديبلوم في واتساب باش نقبلوك بسرعة.');
+  alert('✅ طلبك تبعث! و راح يوصلو واتساب للأدمن للمراجعة.');
 }
 function renderDoctors(){
   const q=(document.getElementById('searchInput').value||'').toLowerCase();
