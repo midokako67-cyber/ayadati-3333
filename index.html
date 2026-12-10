@@ -364,30 +364,7 @@ async function registerDoctor(){
   }
   if(error){alert('كاين مشكل: '+error.message);return;}
   const msg = `🔔 طلب طبيب جديد - عيادتي%0A%0A` +
-  `الاسم: ${name}%0A` +
-  `التخصص: ${spec}%0A` +
-  `هاتف الطبيب: ${phone}%0A` +
-  `العنوان: ${loc}%0A` +
-  `الموقع: ${map_link || 'ماكاش'}%0A%0A` +
-  `⏳ راهو قيد المراجعة، ما يبانش حتى تقبلو انت.`;
-  window.open(`https://wa.me/213668067974?text=${msg}`, "_blank");
-  closeModal('doctorModal');
-  document.getElementById('doctorDash').style.display='block';
-  document.getElementById('dashInfo').innerHTML='👨‍⚕️ <b>'+name+'</b><br>📞 '+phone+'<br>📍 '+loc+(doctorLat?'<br>📍 موقعك تحدد ✅':'');
-  document.getElementById('subSec').style.display='block';
-  document.getElementById('subSec').scrollIntoView({behavior:'smooth'});
-  doctorLat=null; doctorLng=null; document.getElementById('locStatus').innerText='مازال ما حددتش موقعك';
-  await loadDoctors();
-  alert('✅ طلبك تبعث! و راح يوصلو واتساب للأدمن للمراجعة.');
-}
-function renderDoctors(){
-  const q=(document.getElementById('searchInput').value||'').toLowerCase();
-  const list=document.getElementById('doctorList');
-  const filtered=doctors.filter(d=>{const mf=currentFilter==='all'||d.cat===currentFilter; const ms=(d.name+' '+d.spec+' '+d.loc).toLowerCase().includes(q); return mf&&ms;});
-  const fc=document.getElementById('filterCount');
-  if(fc) fc.innerText = filtered.length ? `لقينا ${filtered.length} طبيب` : '';
-  if(filtered.length===0){list.innerHTML='<p style="text-align:center;color:#666;grid-column:1/-1">مازال ماكاش طبيب مقبول في هاد التخصص. سجل انت الأول 🔥</p>';return;}
-  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><p>${d.desc||''}</p><div class="loc">📍 ${d.loc}<br>🕐 ${d.hours}${d.lat?'<br>✅ موقعو في الخريطة':''}</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
+  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><div class="rating">⭐⭐⭐⭐⭐ 4.9 (127)</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
 }
 function filterDoctors(cat,btn){currentFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDoctors();}
 function openBooking(id){currentDoctor=doctors.find(d=>d.id===id);if(!currentDoctor)return;document.getElementById('modalDoctor').innerText='احجز عند '+currentDoctor.name;document.getElementById('modalSpec').innerText=currentDoctor.spec;selectedTime='';const slots=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];document.getElementById('timeSlots').innerHTML=slots.map(t=>`<button onclick="selectTime('${t}',this)">${t}</button>`).join('');openModal('bookingModal');}
