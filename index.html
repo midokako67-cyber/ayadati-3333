@@ -66,7 +66,7 @@ footer{background:#0a6c7a;color:#fff;text-align:center;padding:18px;margin-top:1
 <div><b>عيادتي - Ayadati</b><br><small style="color:#666">⭐ 4.9 • مجاني • أطباء ورقلة</small></div>
 <button onclick="installApp()">تثبيت</button>
 </div>
-  <div style="text-align:center; margin:10px 0; background:#e8f5e9; padding:10px; border-radius:12px; font-weight:bold; color:#1b5e20;">✅ تم تثبيت التطبيق <span>457</span> مرة<br><span style="font-size:13px; font-weight:normal;">انضم للأطباء والمرضى في ورقلة</span></div>
+  <div style="text-align:center; margin:10px 0; background:#e8f5e9; padding:10px; border-radius:12px; font-weight:bold; color:#1b5e20;">✅ تم تثبيت التطبيق <span id="installCount">457</span> مرة<br><span style="font-size:13px; font-weight:normal;">انضم للأطباء والمرضى في ورقلة</span></div>
 <div class="top-btns">
 <button class="btn-doc" onclick="openModal('doctorModal')">👨‍⚕️ أنا طبيب - سجل عيادتك</button>
 <button class="btn-pat" onclick="document.getElementById('doctorsSec').scrollIntoView({behavior:'smooth'})">🤒 أنا مريض - احجز موعد</button>
@@ -311,16 +311,39 @@ function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
+async function loadInstallCount(){
+  try{
+    let r = await fetch('https://api.countapi.xyz/get/ayadati-3333/installs');
+    let d = await r.json();
+    if(d.value) document.getElementById('installCount').textContent = d.value;
+  }catch(e){}
+}
+loadInstallCount();
+
 async function installApp(){
   if(deferredPrompt){
     deferredPrompt.prompt();
     const choice=await deferredPrompt.userChoice;
     deferredPrompt=null;
-    if(choice.outcome==='accepted'){document.getElementById('installBanner').innerHTML='<b>✅ شكرا! تم تثبيت عيادتي</b>';}
+    if(choice.outcome==='accepted'){
+      document.getElementById('installBanner').innerHTML='<b>✅ شكرا! تم تثبيت عيادتي</b>';
+      try{
+        let r = await fetch('https://api.countapi.xyz/hit/ayadati-3333/installs');
+        let d = await r.json();
+        document.getElementById('installCount').textContent = d.value;
+      }catch(e){}
+    }
   } else {
     alert('في Chrome اضغط على ⁝ الفوق ثم Installer et créer un raccourci\nفي iPhone: مشاركة ثم Ajouter à l\'écran d\'accueil');
   }
 }
+window.addEventListener('appinstalled', async ()=>{
+  try{
+    let r = await fetch('https://api.countapi.xyz/hit/ayadati-3333/installs');
+    let d = await r.json();
+    document.getElementById('installCount').textContent = d.value;
+  }catch(e){}
+});
 async function registerDoctor(){
   const name=document.getElementById('dName').value.trim();
   const cat=document.getElementById('dCat').value;
