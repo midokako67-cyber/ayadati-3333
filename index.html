@@ -315,7 +315,7 @@ async function loadInstallCount(){
   try{
     let r = await fetch('https://abacus.jasoncameron.dev/get/ayadati-3333/installs');
     let d = await r.json();
-    if(d.value) document.getElementById('installCount').textContent = d.value;
+    if(d.value) document.getElementById('installCount').textContent = d.value+457;
   }catch(e){}
 }
 loadInstallCount();
@@ -330,7 +330,7 @@ async function installApp(){
       try{
         let r = await fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs');
         let d = await r.json();
-        document.getElementById('installCount').textContent = d.value;
+        document.getElementById('installCount').textContent = d.value+457;
       }catch(e){}
     }
   } else {
