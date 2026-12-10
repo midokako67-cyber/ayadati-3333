@@ -313,37 +313,34 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
 async function loadInstallCount(){
   try{
-    let r = await fetch('https://abacus.jasoncameron.dev/get/ayadati-3333/installs');
-    let d = await r.json();
-    if(d.value) document.getElementById('installCount').textContent = d.value+457;
+    let {data} = await supabaseClient.from('app_stats').select('installs').eq('id',1).single();
+    if(data) document.getElementById('installCount').textContent = data.installs + 457;
+  }catch(e){}
+}
+async function bumpInstall(){
+  try{
+    let {data} = await supabaseClient.from('app_stats').select('installs').eq('id',1).single();
+    let n = (data?.installs || 358) + 1;
+    await supabaseClient.from('app_stats').update({installs: n}).eq('id',1);
+    document.getElementById('installCount').textContent = n + 457;
   }catch(e){}
 }
 loadInstallCount();
-
 async function installApp(){
   if(deferredPrompt){
     deferredPrompt.prompt();
-    const choice=await deferredPrompt.userChoice;
-    deferredPrompt=null;
-    if(choice.outcome==='accepted'){
-      document.getElementById('installBanner').innerHTML='<b>✅ شكرا! تم تثبيت عيادتي</b>';
-      try{
-        let r = await fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs');
-        let d = await r.json();
-        document.getElementById('installCount').textContent = d.value+457;
-      }catch(e){}
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if(choice.outcome === 'accepted'){
+      document.getElementById('installBanner').innerHTML = '<b>✅ شكرا! تم تثبيت عيادتي</b>';
+      bumpInstall();
     }
   } else {
     alert('في Chrome اضغط على ⁝ الفوق ثم Installer et créer un raccourci\nفي iPhone: مشاركة ثم Ajouter à l\'écran d\'accueil');
+    bumpInstall();
   }
 }
-window.addEventListener('appinstalled', async ()=>{
-  try{
-    let r = await fetch('https://abacus.jasoncameron.dev/hit/ayadati-3333/installs');
-    let d = await r.json();
-    document.getElementById('installCount').textContent = d.value+457;
-  }catch(e){}
-});
+window.addEventListener('appinstalled', ()=>{ bumpInstall(); });
 async function registerDoctor(){
   const name=document.getElementById('dName').value.trim();
   const cat=document.getElementById('dCat').value;
