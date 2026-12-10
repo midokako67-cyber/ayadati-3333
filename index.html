@@ -363,7 +363,17 @@ async function registerDoctor(){
     const r2=await supabaseClient.from('doctors').insert([payload]); error=r2.error;
   }
   if(error){alert('كاين مشكل: '+error.message);return;}
-  const msg = `🔔 طلب طبيب جديد - عيادتي%0A%0A` +
+    const msg = `🔔 طلب طبيب جديد - عيادتي`;
+  window.open(`https://wa.me/213668067974?text=${encodeURIComponent(msg)}`,'_blank');
+  closeModal('doctorModal');
+  openModal('payModal');
+  loadDoctors();
+}
+function renderDoctors(){
+  const list=document.getElementById('doctorList');
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const filtered=doctors.filter(d=>(currentFilter==='all'||d.cat===currentFilter)&&(d.name.toLowerCase().includes(q)||d.spec.toLowerCase().includes(q)));
+  document.getElementById('filterCount').innerText = filtered.length + ' طبيب في ورقلة';
   list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><div class="rating">⭐⭐⭐⭐⭐ 4.9 (127)</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
 }
 function filterDoctors(cat,btn){currentFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDoctors();}
