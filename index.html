@@ -375,7 +375,13 @@ function renderDoctors(){
   const q=(document.getElementById('searchInput').value||'').toLowerCase();
   const filtered=doctors.filter(d=>(currentFilter==='all'||d.cat===currentFilter)&&(d.name.toLowerCase().includes(q)||d.spec.toLowerCase().includes(q)));
   document.getElementById('filterCount').innerText = filtered.length + ' طبيب في ورقلة';
-  list.innerHTML=filtered.map(d=>`<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><div class="rating">⭐ طبيب موثوق</div><button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button></div>`).join('');
+  list.innerHTML=filtered.map(d=>{
+  const isHospital = d.name.includes('مستشفى') || d.name.includes('مركز') || d.name.includes('مجمع') || d.name.includes('عيادة');
+  const btn = isHospital
+    ? `<button class="book-btn" style="background:#111" onclick="openMap(${d.id})">🗺️ شوف الموقع - روح ديراكت</button>`
+    : `<button class="book-btn" onclick="openBooking(${d.id})">📅 احجز موعد - مجاني</button><button class="map-btn" onclick="openMap(${d.id})">🗺️ شوف في الخريطة</button>`;
+  return `<div class="card"><img src="${d.img}"><h3>${d.name}</h3><div class="spec">${d.spec}</div><div class="rating">⭐ طبيب موثوق</div>${btn}</div>`;
+}).join('');
 }
 function filterDoctors(cat,btn){currentFilter=cat;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDoctors();}
 function openBooking(id){currentDoctor=doctors.find(d=>d.id===id);if(!currentDoctor)return;document.getElementById('modalDoctor').innerText='احجز عند '+currentDoctor.name;document.getElementById('modalSpec').innerText=currentDoctor.spec;selectedTime='';const slots=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];document.getElementById('timeSlots').innerHTML=slots.map(t=>`<button onclick="selectTime('${t}',this)">${t}</button>`).join('');openModal('bookingModal');}
