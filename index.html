@@ -402,13 +402,9 @@ function confirmBooking(){
   alert('✅ تم الحجز! راح يوصلو واتساب للطبيب');
 }
 function openMap(id){
-  const d=doctors.find(x=>x.id===id);
-  document.getElementById('mainMap').scrollIntoView({behavior:'smooth'});
-  if(d && mainMap){
-    const c=getDoctorCoords(d, doctors.indexOf(d));
-    mainMap.setView(c,16);
-    const m=mainMarkers[doctors.indexOf(d)]; if(m) m.openPopup();
-  }
+  const d=doctors.find(x=>x.id===id) || currentDoctor;
+  const q=encodeURIComponent((d.name||'')+' ورقلة الجزائر');
+  window.open('https://www.google.com/maps/search/?api=1&query='+q,'_blank');
 }
 function findMe(){
   if(navigator.geolocation){
