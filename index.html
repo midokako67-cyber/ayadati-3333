@@ -207,20 +207,8 @@ function getDoctorCoords(d, idx){
   if(d.map_link && d.map_link.includes('@')){
     try{ const part=d.map_link.split('@')[1].split(','); return [parseFloat(part[0]), parseFloat(part[1])]; }catch(e){}
   }
-  const loc=(d.loc||'').toLowerCase();
-  if(loc.includes('رويسات')) return [31.918, 5.360];
-  if(loc.includes('نصر')) return [31.956, 5.315];
-  if(loc.includes('بوعامر')) return [31.935, 5.300];
-  if(loc.includes('خميستي')) return [31.950, 5.330];
-  if(loc.includes('نقوسة')) return [31.965, 5.290];
-  if(loc.includes('خويلد')) return [31.985, 5.310];
-  if(loc.includes('حاسي')) return [31.680, 5.400];
-  if(loc.includes('جزيرة')) return [31.945, 5.335];
-  if(loc.includes('حواس')) return [31.952, 5.328];
-  if(loc.includes('خفجي')) return [31.958, 5.312];
-  const off=(idx%7)*0.004;
-  return [31.949+off, 5.325+((idx%5)-2)*0.005];
-}
+  return null;
+  }
 function initMainMap(){
   if(mainMap) return;
   mainMap = L.map('mainMap').setView(OUARGLA, 13);
@@ -232,7 +220,8 @@ function updateMapMarkers(){
   mainMarkers.forEach(m=>mainMap.removeLayer(m)); mainMarkers=[];
   doctors.forEach((d,idx)=>{
     const c=getDoctorCoords(d,idx);
-    const marker=L.marker(c).addTo(mainMap);
+if(!c) return;
+const marker=L.marker(c)...
     marker.bindPopup(`<b>${d.name}</b><br>${d.spec}<br>📍 ${d.loc}<br><button onclick="openBooking(${d.id})" style="background:#0a6c7a;color:#fff;border:none;padding:8px 12px;border-radius:8px;margin-top:6px;font-weight:bold">📅 احجز</button> <a href="https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}" target="_blank" style="background:#25D366;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:bold">🧭 روح ليه</a>`);
     mainMarkers.push(marker);
   });
