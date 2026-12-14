@@ -395,13 +395,10 @@ function confirmBooking(){
   alert('✅ تم الحجز! راح يوصلو واتساب للطبيب');
 }
 function openMap(id){
-  const d=doctors.find(x=>x.id===id);
-  document.getElementById('mainMap').scrollIntoView({behavior:'smooth'});
-  if(d && mainMap){
-    const c=getDoctorCoords(d, doctors.indexOf(d));
-    mainMap.setView(c,16);
-    const m=mainMarkers[doctors.indexOf(d)]; if(m) m.openPopup();
-  }
+  const d = doctors.find(x=>x.id===id) || currentDoctor;
+  if(!d) return;
+  const query = encodeURIComponent((d.name||'') + ' ' + (d.loc||'') + ' ورقلة الجزائر');
+  window.open('https://www.google.com/maps/dir/?api=1&destination=' + query, '_blank');
 }
 function findMe(){
   if(navigator.geolocation){
@@ -413,8 +410,8 @@ function findMe(){
 function goOuargla(){ if(mainMap) mainMap.setView(OUARGLA,13); }
 function startNavigation(){
   if(currentDoctor){
-    const c=getDoctorCoords(currentDoctor, doctors.indexOf(currentDoctor));
-    window.open(`https://www.google.com/maps/dir/?api=1&destination=${c[0]},${c[1]}`,'_blank');
+    const query = encodeURIComponent((currentDoctor.name||'') + ' ' + (currentDoctor.loc||'') + ' ورقلة الجزائر');
+    window.open('https://www.google.com/maps/dir/?api=1&destination=' + query, '_blank');
   } else window.open('https://www.google.com/maps/dir/?api=1&destination=Ouargla','_blank');
 }
 function payNow(pack){openModal('payModal');}
