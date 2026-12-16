@@ -155,14 +155,150 @@ function renderAdmin(){$('adminCount').textContent=pending.length;$('adminList')
 function openAdmin(){const code=prompt('أدخل رمز الإدارة:');if(code==='Admine@1988!'){document.getElementById('adminPanel').style.display='block';document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});}else if(code!==null){alert('الرمز غالط');}}
 async function approveDoctor(id){const {error}=await supabaseClient.from('doctors').update({status:'approved'}).eq('id',id);if(error){alert('تعذر قبول الطبيب: '+error.message);return}await loadDoctors();alert('تم تحديث حالة الطبيب.')}
 async function rejectDoctor(id){if(!confirm('هل تريد حذف هذا السجل؟'))return;const {error}=await supabaseClient.from('doctors').delete().eq('id',id);if(error){alert('تعذر الحذف: '+error.message);return}await loadDoctors()}
-let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
-async function installApp(){if(deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice.outcome==='accepted'){$('installBanner').innerHTML='<b>شكراً لك، تم تثبيت التطبيق.</b>'}}else{alert('لتثبيت التطبيق: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».')}}
-async function compterInstall(){if(!localStorage.getItem('deja_compte')){await supabaseClient.rpc('increment_installs');localStorage.setItem('deja_compte','yes');}}
-async function afficherCounter(){const {data} = await supabaseClient.from('app_stats').select('total_installs').eq('id',1).single();if(data){const el=document.getElementById('counter');if(el)el.innerText='🔥 +'+data.total_installs.toLocaleString('ar-DZ')+' حمّلو التطبيق - انضم إلى مجتمع عيادتي ورقلة 🌿';}}
-supabaseClient.channel('stats-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_stats'},(p)=>{const el=document.getElementById('counter');if(el)el.innerText='🔥 +'+p.new.total_installs.toLocaleString('ar-DZ')+' حمّلو التطبيق - انضم إلى مجتمع عيادتي ورقلة 🌿';}).subscribe();
-compterInstall();
-afficherCounter();
-window.addEventListener('load',loadDoctors);
+
+let deferredPrompt = null;
+
+// إنشاء معرف ثابت لكل تثبيت أو متصفح
+function getLocalId(key) {
+  let id = localStorage.getItem(key);
+
+  if (!id) {
+    id = (crypto.randomUUID)
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + Math.random().toString(36).slice(2);
+
+    localStorage.setItem(key, id);
+  }
+
+  return id;
+}
+
+// تسجيل زيارة المتصفح مرة واحدة
+async function compterVisiteur() {
+  try {
+    const visitorId = getLocalId('ayadati_visitor_id');
+
+    const { error } = await supabaseClient.rpc(
+      'record_visitor',
+      { p_visitor_id: visitorId }
+    );
+
+    if (error) console.error('Visitor counter:', error.message);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// تسجيل التثبيت الحقيقي عند صدور حدث التثبيت
+async function compterInstall() {
+  try {
+    const installId = getLocalId('ayadati_install_id');
+
+    const { error } = await supabaseClient.rpc(
+      'record_pwa_install',
+      { p_install_id: installId }
+    );
+
+    if (error) console.error('Install counter:', error.message);
+
+    await afficherCounter();
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// عرض الإحصائيات
+async function afficherCounter() {
+  try {
+    const { data, error } = await supabaseClient
+      .from('app_stats')
+      .select('total_installs,total_visitors')
+      .eq('id', 1)
+      .single();
+
+    if (error) throw error;
+
+    if (data) {
+      $('counter').innerText =
+        '🔥 ' + Number(data.total_installs).toLocaleString('ar-DZ') +
+        ' تثبيت | 👥 ' +
+        Number(data.total_visitors).toLocaleString('ar-DZ') +
+        ' زيارة - عيادتي ورقلة 🌿';
+    }
+  } catch (error) {
+    console.error('Stats:', error.message);
+    $('counter').innerText = 'مرحباً بكم في عيادتي ورقلة 🌿';
+  }
+}
+
+// استقبال حدث تثبيت التطبيق
+window.addEventListener('appinstalled', () => {
+  compterInstall();
+  $('installBanner').innerHTML =
+    '<b>شكراً لك! تم تثبيت تطبيق عيادتي بنجاح 🌿</b>';
+});
+
+// إظهار زر التثبيت عندما يسمح المتصفح بذلك
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredPrompt = event;
+});
+
+// تثبيت التطبيق
+async function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+
+    const choice = await deferredPrompt.userChoice;
+
+    if (choice.outcome === 'accepted') {
+      $('installBanner').innerHTML =
+        '<b>تم قبول طلب تثبيت عيادتي. شكراً لك 🌿</b>';
+    }
+
+    deferredPrompt = null;
+  } else {
+    alert(
+      'لتثبيت عيادتي:\n' +
+      'افتح قائمة المتصفح ⋮ ثم اختر "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".'
+    );
+  }
+}
+
+// تحديث الإحصائيات مباشرة عند تغيرها
+supabaseClient
+  .channel('stats-live')
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'app_stats',
+      filter: 'id=eq.1'
+    },
+    () => afficherCounter()
+  )
+  .subscribe();
+
+// عند فتح التطبيق
+window.addEventListener('load', async () => {
+  await compterVisiteur();
+
+  // بعض المتصفحات لا تطلق appinstalled؛
+  // نتحقق من فتح التطبيق بوضع الشاشة المستقلة.
+  const standalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (standalone && !localStorage.getItem('ayadati_standalone_counted')) {
+    await compterInstall();
+    localStorage.setItem('ayadati_standalone_counted', 'yes');
+  }
+
+  await afficherCounter();
+  await loadDoctors();
+});
+
 </script>
 </body>
 </html>
