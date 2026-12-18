@@ -1,29 +1,17 @@
-
 {
-  "name": "عيادتي - حجز الأطباء | ورقلة",
+  "name": "عيادتي - ورقلة",
   "short_name": "عيادتي",
-  "description": "دليل الأطباء وحجز المواعيد في ورقلة مجاناً",
-  "start_url": "./",
-  "scope": "./",
+  "description": "دليل الأطباء و حجز المواعيد في ورقلة مجاناً",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0a6c7a",
-  "orientation": "portrait",
-  "lang": "ar",
-  "dir": "rtl",
-  "prefer_related_applications": false,
+  "theme_color": "#13b6a8",
   "icons": [
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
