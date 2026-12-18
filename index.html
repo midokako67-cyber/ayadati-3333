@@ -162,30 +162,37 @@ function getLocalId(key) {
   }
   return id;
 }
+
 async function compterVisiteur() {
   try {
-    const visitorId = getLocalId('ayadati_visitor_id');
-    const { error } = await supabaseClient.rpc('record_visitor',{ p_visitor_id: visitorId });
-    if (error) console.error('Visitor counter:', error.message);
-  } catch (error) { console.error(error); }
+    // نزيد زائر غير مرة وحدة في اليوم باش ما يتزادش كل مرة يدخل
+    let last = localStorage.getItem('ayadati_last_visit');
+    let today = new Date().toDateString();
+    if (last === today) return;
+    localStorage.setItem('ayadati_last_visit', today);
+    let {data} = await supabaseClient.from('app_stats').select('total_visitors').eq('id',1).single();
+    if(data) await supabaseClient.from('app_stats').update({total_visitors: data.total_visitors + 1}).eq('id',1);
+  } catch(e){}
 }
+
 async function compterInstall() {
   try {
-    const installId = getLocalId('ayadati_install_id');
-    const { error } = await supabaseClient.rpc('record_pwa_install',{ p_install_id: installId });
-    if (error) console.error('Install counter:', error.message);
+    if (localStorage.getItem('ayadati_install_counted') === 'yes') return;
+    localStorage.setItem('ayadati_install_counted', 'yes');
+    let {data} = await supabaseClient.from('app_stats').select('total_installs').eq('id',1).single();
+    if(data) await supabaseClient.from('app_stats').update({total_installs: data.total_installs + 1}).eq('id',1);
     await afficherCounter();
-  } catch (error) { console.error(error); }
+  } catch(e){}
 }
+
 async function afficherCounter() {
   try {
     const { data, error } = await supabaseClient.from('app_stats').select('total_installs,total_visitors').eq('id', 1).single();
     if (error) throw error;
     if (data) {
-      $('counter').innerText = '🔥 ' + Number(data.total_installs).toLocaleString('ar-DZ') + ' تثبيت | 👥 ' + Number(data.total_visitors).toLocaleString('ar-DZ') + ' زيارة - عيادتي ورقلة 🌿';
+      $('counter').innerHTML = '🔥 <span id="installCount">' + Number(data.total_installs).toLocaleString('en') + ' تثبيت</span> | 👥 ' + Number(data.total_visitors).toLocaleString('en') + ' زيارة - عيادتي ورقلة 🌿';
     }
   } catch (error) {
-    console.error('Stats:', error.message);
     $('counter').innerText = 'مرحباً بكم في عيادتي ورقلة 🌿';
   }
 }
