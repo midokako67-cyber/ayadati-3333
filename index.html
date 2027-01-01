@@ -329,10 +329,22 @@ if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}
 else alert('افتح قائمة المتصفح ⋮ واختر تثبيت التطبيق');
 }
 async function counter(){
-try{const{data}=await sb.from('app_stats').select('*').eq('id',1).single();
+try{
+if(!sessionStorage.getItem('ayadati_visited')){
+await sb.rpc('increment_visitors');
+sessionStorage.setItem('ayadati_visited','1');
+}
+const{data}=await sb.from('app_stats').select('*').eq('id',1).single();
 if(data)$('counter').textContent=`🔥 ${data.total_installs} تثبيت | 👥 ${data.total_visitors} زيارة - عيادتي DZ 🌿`;
 }catch(e){}
 }
+addEventListener('appinstalled',async()=>{
+if(!localStorage.getItem('ayadati_installed')){
+await sb.rpc('increment_installs');
+localStorage.setItem('ayadati_installed','1');
+counter();
+}
+});
 addEventListener('load',()=>{counter();loadDoctors()});
 </script>
 </body></html>
