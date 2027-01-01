@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a6c7a">
-<title>عيادتي | ورقلة</title>
+<title>عيادتي DZ | دليل الأطباء في الجزائر</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@ header{height:72px;background:#fff;display:flex;align-items:center;justify-conte
 .box{background:#fff;margin:14px;padding:16px;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 28px #0a6c7a1a}
 .stats{margin:12px 14px;padding:11px;text-align:center;background:#e8f5f1;border-radius:14px;font-weight:800}
 .top{display:flex;gap:9px;padding:10px 14px}.top button{flex:1;border:0;border-radius:13px;padding:13px;font-weight:800}
-.yellow{background:#ffb703}.search{width:calc(100% - 28px);margin:0 14px 14px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.yellow{background:#ffb703}.search{width:calc(100% - 28px);margin:0 14px 14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
 .banner{background:linear-gradient(135deg,#0a6c7a,#00b894);color:#fff;text-align:center;padding:30px 18px;border-radius:0 0 26px 26px}
 .banner h1{margin:0;font-size:25px}
 #mainMap,#pickerMap{height:320px;border-radius:14px;z-index:1}
@@ -53,26 +53,29 @@ footer{background:var(--p);color:#fff;text-align:center;padding:25px;margin-top:
 @media(min-width:650px){.doctors{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 
-<header><div class="logo">عيادتي <span>– ورقلة 🌴</span></div>
+<header><div class="logo">عيادتي <span>DZ 🇩🇿</span></div>
 <button class="btn" onclick="installApp()">تثبيت التطبيق</button></header>
 
-<div class="box" id="installBanner"><b>عيادتي – Ayadati</b><br>
-<small class="muted">دليل الأطباء وحجز المواعيد في ورقلة</small>
+<div class="box" id="installBanner"><b>عيادتي – Ayadati DZ</b><br>
+<small class="muted">دليل الأطباء وحجز المواعيد في كل الولايات</small>
 <button class="btn" style="float:left" onclick="installApp()">تثبيت</button></div>
 
-<div class="stats" id="counter">عيادتي ورقلة 🌿</div>
+<div class="stats" id="counter">عيادتي DZ 🌿</div>
 
 <div class="top">
 <button class="btn" onclick="openModal('doctorModal')">للأطباء: سجّل عيادتك</button>
 <button class="yellow" onclick="goDoctors()">للمرضى: احجز موعدك</button>
 </div>
 
+<select class="search" id="wilayaSelect" onchange="changeWilaya()">
+<option value="الكل">📍 كل الولايات</option>
+</select>
 <input class="search" id="searchInput" placeholder="ابحث عن طبيب أو تخصص..." oninput="renderDoctors()">
 
-<section class="banner"><h1>اكتشف أطباء ورقلة في مكان واحد</h1>
-<p>اعثر على الطبيب المناسب واحجز موعدك بسهولة</p></section>
+<section class="banner"><h1 id="bannerTitle">اكتشف أطباء الجزائر في مكان واحد</h1>
+<p>اختر ولايتك، اعثر على الطبيب المناسب واحجز موعدك بسهولة</p></section>
 
-<div class="box"><b>هل تبحث عن طبيب في ورقلة؟</b>
+<div class="box"><b id="searchTitle">هل تبحث عن طبيب؟</b>
 <p class="muted">تصفّح التخصصات واختر الطبيب.</p>
 <button class="btn" style="width:100%" onclick="goDoctors()">اكتشف الأطباء واحجز الآن</button></div>
 
@@ -80,7 +83,7 @@ footer{background:var(--p);color:#fff;text-align:center;padding:25px;margin-top:
 <p class="muted">خريطة قمر صناعي، اضغط على علامة الطبيب.</p>
 <div id="mainMap"></div>
 <div class="actions"><button onclick="findMe()">تحديد موقعي</button>
-<button onclick="goOuargla()">عرض ورقلة</button></div></div>
+<button onclick="goWilaya()">عرض الولاية</button></div></div>
 
 <section class="section" id="doctorsSec"><h2>دليل الأطباء</h2>
 <p class="muted" id="filterCount"></p>
@@ -101,9 +104,10 @@ footer{background:var(--p);color:#fff;text-align:center;padding:25px;margin-top:
 <div class="doctors" id="doctorList">جارٍ التحميل...</div></section>
 
 <section class="section" id="subSec"><div class="box">
-<h2>انضم إلى عيادتي</h2><h3 style="color:var(--p)">مجاني لمدة شهر</h3>
+<h2>انضم إلى عيادتي DZ</h2><h3 style="color:var(--p)">مجاني لمدة شهر</h3>
 <button class="btn" style="width:100%" onclick="openModal('doctorModal')">سجّل عيادتك مجاناً</button>
 </div></section>
+
 <div class="modal" id="doctorModal"><div class="mbox">
 <h3>تسجيل طبيب أو عيادة</h3>
 <label>الاسم</label><input id="dName">
@@ -116,7 +120,8 @@ footer{background:var(--p);color:#fff;text-align:center;padding:25px;margin-top:
 <option value="clinic">عيادة</option></select>
 <label>وصف التخصص</label><input id="dSpec">
 <label>رقم واتساب</label><input id="dPhone" type="tel">
-<label>العنوان</label><input id="dLoc" placeholder="حي النصر، ورقلة">
+<label>الولاية</label><select id="dWilaya"></select>
+<label>العنوان</label><input id="dLoc" placeholder="الحي، البلدية">
 <label>أوقات العمل</label><select id="dHours">
 <option>السبت - الخميس: 08:00 - 17:00</option>
 <option>كل يوم: 09:00 - 20:00</option></select>
@@ -154,7 +159,7 @@ footer{background:var(--p);color:#fff;text-align:center;padding:25px;margin-top:
 
 <div style="text-align:center"><button class="btn" onclick="openAdmin()">دخول الإدارة</button></div>
 <a class="whatsapp" href="https://wa.me/213668067974" target="_blank">✆</a>
-<footer><h3>عيادتي – ورقلة 🌴</h3><small>© 2026</small></footer>
+<footer><h3>عيادتي DZ 🇩🇿</h3><small>© 2026</small></footer>
 
 <nav class="nav">
 <button class="active" onclick="scrollTo({top:0,behavior:'smooth'});setNav(this)">الرئيسية</button>
@@ -170,10 +175,23 @@ const sb=supabase.createClient(
 "https://hspjafubfjwflajvzvzg.supabase.co",
 "sb_publishable_2W7A1gxSy-WrUD3cziEBvg_HjsLub4C");
 const OUARGLA=[31.949,5.325],IMG='https://cdn-icons-png.flaticon.com/512/3774/3774299.png';
-let doctors=[],pending=[],filter='all',current=null,time='';
+const WILAYAS=[["أدرار",27.87,-0.29],["الشلف",36.16,1.33],["الأغواط",33.8,2.86],["أم البواقي",35.87,7.11],["باتنة",35.55,6.17],["بجاية",36.75,5.08],["بسكرة",34.85,5.72],["بشار",31.61,-2.21],["البليدة",36.47,2.82],["البويرة",36.37,3.9],["تمنراست",22.78,5.52],["تبسة",35.4,8.12],["تلمسان",34.88,-1.31],["تيارت",35.37,1.32],["تيزي وزو",36.71,4.04],["الجزائر",36.75,3.05],["الجلفة",34.67,3.25],["جيجل",36.82,5.76],["سطيف",36.19,5.41],["سعيدة",34.83,0.15],["سكيكدة",36.87,6.9],["سيدي بلعباس",35.19,-0.63],["عنابة",36.9,7.76],["قالمة",36.46,7.42],["قسنطينة",36.36,6.61],["المدية",36.26,2.75],["مستغانم",35.93,0.08],["المسيلة",35.7,4.54],["معسكر",35.39,0.14],["ورقلة",31.95,5.32],["وهران",35.69,-0.63],["البيض",33.68,1.01],["إليزي",26.5,8.47],["برج بوعريريج",36.06,4.76],["بومرداس",36.76,3.47],["الطارف",36.76,8.31],["تندوف",27.67,-8.14],["تيسمسيلت",35.6,1.81],["الوادي",33.36,6.86],["خنشلة",35.43,7.14],["سوق أهراس",36.28,7.95],["تيبازة",36.59,2.44],["ميلة",36.45,6.26],["عين الدفلى",36.26,1.97],["النعامة",33.26,-0.31],["عين تموشنت",35.3,-1.14],["غرداية",32.49,3.67],["غليزان",35.73,0.55],["تيميمون",29.26,0.23],["برج باجي مختار",21.32,0.95],["أولاد جلال",34.42,5.06],["بني عباس",30.13,-2.16],["عين صالح",27.19,2.46],["عين قزام",19.56,5.75],["تقرت",33.1,6.06],["جانت",24.55,9.48],["المغير",33.95,5.92],["المنيعة",30.58,2.88]];
+let doctors=[],pending=[],filter='all',wilaya='الكل',current=null,time='';
 let dLat=null,dLng=null,mainMap=null,pickerMap=null,pickerMarker=null,markers=[];
 const $=id=>document.getElementById(id),mainMapEl=$('mainMap'),subSec=$('subSec');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+WILAYAS.forEach(w=>{
+$('wilayaSelect').innerHTML+=`<option value="${w[0]}">${w[0]}</option>`;
+$('dWilaya').innerHTML+=`<option value="${w[0]}" ${w[0]==='ورقلة'?'selected':''}>${w[0]}</option>`;
+});
+function wilayaCoords(name){const w=WILAYAS.find(x=>x[0]===name);return w?[w[1],w[2]]:OUARGLA}
+function changeWilaya(){
+wilaya=$('wilayaSelect').value;
+$('bannerTitle').textContent=wilaya==='الكل'?'اكتشف أطباء الجزائر في مكان واحد':'اكتشف أطباء '+wilaya+' في مكان واحد';
+$('searchTitle').textContent=wilaya==='الكل'?'هل تبحث عن طبيب؟':'هل تبحث عن طبيب في '+wilaya+'؟';
+if(mainMap)mainMap.setView(wilaya==='الكل'?[28.5,2.5]:wilayaCoords(wilaya),wilaya==='الكل'?5:11);
+renderDoctors();markersUpdate();
+}
 function openModal(id){$(id).classList.add('open')}
 function closeModal(id){$(id).classList.remove('open')}
 function goDoctors(){$('doctorsSec').scrollIntoView({behavior:'smooth'})}
@@ -196,13 +214,14 @@ function coords(d,i){
 if(d.lat&&d.lng)return[+d.lat,+d.lng];
 let m=(d.map_link||'').match(/@(-?[\d.]+),(-?[\d.]+)/)||(d.map_link||'').match(/[?&]q=(-?[\d.]+),(-?[\d.]+)/);
 if(m)return[+m[1],+m[2]];
-return[31.949+(i%7)*.002,5.325+((i%5)-2)*.002];
+const c=wilayaCoords(d.wilaya||'ورقلة');
+return[c[0]+(i%7)*.002,c[1]+((i%5)-2)*.002];
 }
 function markersUpdate(){
 if(!mainMap)return;markers.forEach(m=>mainMap.removeLayer(m));markers=[];
-doctors.forEach((d,i)=>{const c=coords(d,i);
+doctors.filter(d=>wilaya==='الكل'||(d.wilaya||'ورقلة')===wilaya).forEach((d,i)=>{const c=coords(d,i);
 const m=L.marker(c).addTo(mainMap).bindPopup(
-`<b>${esc(d.name)}</b><br>${esc(d.spec)}<br>${esc(d.loc)}<br>
+`<b>${esc(d.name)}</b><br>${esc(d.spec)}<br>${esc(d.loc)} - ${esc(d.wilaya||'ورقلة')}<br>
 <button onclick="openBooking(${+d.id})">طلب موعد</button>
 <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${c}">الاتجاهات</a>`);
 markers.push(m)});
@@ -216,22 +235,23 @@ renderDoctors();renderAdmin();initMap();markersUpdate();
 }
 function renderDoctors(){
 const q=$('searchInput').value.toLowerCase();
-const list=doctors.filter(d=>(filter==='all'||d.cat===filter)&&
-[d.name,d.spec,d.loc].some(v=>String(v||'').toLowerCase().includes(q)));
-$('filterCount').textContent=list.length+' نتيجة';
+const list=doctors.filter(d=>(wilaya==='الكل'||(d.wilaya||'ورقلة')===wilaya)&&
+(filter==='all'||d.cat===filter)&&
+[d.name,d.spec,d.loc,d.wilaya].some(v=>String(v||'').toLowerCase().includes(q)));
+$('filterCount').textContent=list.length+' نتيجة'+(wilaya==='الكل'?'':' في '+wilaya);
 $('doctorList').innerHTML=list.length?list.map(d=>`
 <div class="card"><img src="${esc(d.img||IMG)}" onerror="this.src='${IMG}'">
 <h3>${esc(d.name)}</h3><div class="muted">${esc(d.spec)}</div>
-<div class="muted">📍 ${esc(d.loc||'ورقلة')}</div>
+<div class="muted">📍 ${esc(d.loc||'')} - ${esc(d.wilaya||'ورقلة')}</div>
 <button class="book" onclick="openBooking(${+d.id})">طلب موعد</button>
 <button class="mapb" onclick="openMap(${+d.id})">الموقع والاتجاهات</button></div>`).join('')
-:'<div class="card">لا توجد نتائج</div>';
+:'<div class="card">لا توجد نتائج في هذه الولاية بعد</div>';
 }
 function filterDoctors(c,b){filter=c;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderDoctors()}
 function openBooking(id){
 current=doctors.find(d=>d.id==id);if(!current)return;
 $('modalDoctor').textContent='طلب موعد لدى '+current.name;
-$('modalSpec').textContent=current.spec||'';time='';
+$('modalSpec').textContent=(current.spec||'')+' - '+(current.wilaya||'ورقلة');time='';
 $('timeSlots').innerHTML=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00']
 .map(t=>`<button onclick="time='${t}';document.querySelectorAll('.times button').forEach(x=>x.classList.remove('sel'));this.classList.add('sel')">${t}</button>`).join('');
 $('bookDate').min=new Date().toISOString().slice(0,10);
@@ -246,13 +266,13 @@ const msg=`السلام عليكم دكتور ${current.name}، أطلب موع�
 open(`https://wa.me/${t}?text=${encodeURIComponent(msg)}`,'_blank');
 closeModal('bookingModal');
 }
-function openMap(id){const d=doctors.find(x=>x.id==id);
-open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d.name+' '+d.loc+' ورقلة'),'_blank')}
+function openMap(id){const d=doctors.find(x=>x.id==id);const c=coords(d,0);
+open('https://www.google.com/maps/dir/?api=1&destination='+c,'_blank')}
 function findMe(){navigator.geolocation?.getCurrentPosition(p=>{
 mainMap.setView([p.coords.latitude,p.coords.longitude],15);
 L.marker([p.coords.latitude,p.coords.longitude]).addTo(mainMap).bindPopup('موقعك').openPopup();
 },()=>alert('تعذر تحديد الموقع'))}
-function goOuargla(){mainMap?.setView(OUARGLA,13)}
+function goWilaya(){if(mainMap)mainMap.setView(wilaya==='الكل'?OUARGLA:wilayaCoords(wilaya),12)}
 function useMyLocation(){navigator.geolocation?.getCurrentPosition(p=>{
 dLat=p.coords.latitude;dLng=p.coords.longitude;
 $('dMapLink').value=`https://www.google.com/maps?q=${dLat},${dLng}`;
@@ -262,14 +282,14 @@ function openPicker(){
 closeModal('doctorModal');openModal('pickerModal');
 setTimeout(()=>{
 if(!pickerMap){
-pickerMap=L.map('pickerMap').setView(OUARGLA,13);
+pickerMap=L.map('pickerMap').setView(wilayaCoords($('dWilaya').value),12);
 const sat=satellite().addTo(pickerMap);
 L.control.layers({'🛰️ قمر صناعي':sat,'🗺️ عادية':normal()}).addTo(pickerMap);
 pickerMap.on('click',e=>{dLat=e.latlng.lat;dLng=e.latlng.lng;
 if(pickerMarker)pickerMap.removeLayer(pickerMarker);
 pickerMarker=L.marker(e.latlng).addTo(pickerMap);
 $('pickerStatus').textContent=dLat.toFixed(5)+', '+dLng.toFixed(5)});
-}
+}else pickerMap.setView(wilayaCoords($('dWilaya').value),12);
 pickerMap.invalidateSize()},250);
 }
 function confirmPicker(){
@@ -282,7 +302,7 @@ async function registerDoctor(){
 if(!$('dName').value||!$('dPhone').value)return alert('الاسم والهاتف لازمين');
 const payload={name:$('dName').value,cat:$('dCat').value,
 spec:$('dSpec').value||$('dCat').selectedOptions[0].text,price:'0',
-phone:$('dPhone').value,loc:$('dLoc').value,hours:$('dHours').value,
+phone:$('dPhone').value,wilaya:$('dWilaya').value,loc:$('dLoc').value,hours:$('dHours').value,
 desc:$('dDesc').value,img:$('dImg').value||IMG,status:'pending',
 map_link:$('dMapLink').value};
 if(dLat!=null){payload.lat=dLat;payload.lng=dLng}
@@ -292,10 +312,10 @@ alert('تم إرسال الطلب');closeModal('doctorModal');loadDoctors();
 }
 function renderAdmin(){
 $('adminCount').textContent=pending.length;
-$('adminList').innerHTML=pending.map(d=>`<div class="box"><b>${esc(d.name)}</b><br>${esc(d.spec)}<br>${esc(d.phone)}
+$('adminList').innerHTML=pending.map(d=>`<div class="box"><b>${esc(d.name)}</b><br>${esc(d.spec)}<br>${esc(d.wilaya||'ورقلة')} - ${esc(d.loc||'')}<br>${esc(d.phone)}
 <button class="book" onclick="approve(${+d.id})">قبول</button>
 <button class="mapb" onclick="removeDoc(${+d.id})">رفض</button></div>`).join('')||'لا طلبات';
-$('adminApprovedList').innerHTML=doctors.map(d=>`<div class="box">${esc(d.name)}
+$('adminApprovedList').innerHTML=doctors.map(d=>`<div class="box">${esc(d.name)} - ${esc(d.wilaya||'ورقلة')}
 <button class="mapb" onclick="removeDoc(${+d.id})">حذف</button></div>`).join('');
 }
 function openAdmin(){
@@ -314,7 +334,7 @@ else alert('افتح قائمة المتصفح ⋮ واختر تثبيت الت�
 }
 async function counter(){
 try{const{data}=await sb.from('app_stats').select('*').eq('id',1).single();
-if(data)$('counter').textContent=`🔥 ${data.total_installs} تثبيت | 👥 ${data.total_visitors} زيارة - عيادتي ورقلة 🌿`;
+if(data)$('counter').textContent=`🔥 ${data.total_installs} تثبيت | 👥 ${data.total_visitors} زيارة - عيادتي DZ 🌿`;
 }catch(e){}
 }
 addEventListener('load',()=>{counter();loadDoctors()});
